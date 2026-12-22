@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="岳｜臺北市立大學地球環境暨生物資源學系 — 地球科學研究與 202610_UTELS 淺層折射震測實習紀錄單頁網站。">
+<title>岳｜地球科學研究與折射震測紀錄</title>
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-soft: #EFECE4;
+    --ink: #15252E;
+    --ink-2: #3A4B55;
+    --muted: #5C6B74;
+    --border: #DDD7CA;
+    --ochre: #B94A2F;
+    --ochre-soft: #FBF1EE;
+    --ocean: #1D5F8A;
+    --ocean-soft: #EDF4F8;
+    --moss: #2C6E58;
+    --moss-soft: #ECF4F1;
+    --amber: #A66510;
+    --amber-soft: #FDF5E8;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(21, 37, 46, 0.06);
+    --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --max-w: 1120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  a { color: var(--ocean); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .mono { font-family: var(--font-mono); font-size: 0.92em; }
+  .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 22px; }
+
+  /* Sticky Navigation */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(246, 244, 238, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--ink);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px 18px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .nav-links a {
+    color: var(--ink-2);
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+  .nav-links a:hover {
+    color: var(--ochre);
+    border-bottom-color: var(--ochre);
+    text-decoration: none;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(150deg, #102028 0%, #19313E 58%, #1D4152 100%);
+    color: #F4F2EC;
+    padding: 68px 0 58px;
+    border-bottom: 4px solid var(--ochre);
+  }
+  .hero-bg-svg {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 185px;
+    opacity: 0.24;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E7B7A6;
+    background: rgba(185, 74, 47, 0.2);
+    border: 1px solid rgba(231, 183, 166, 0.35);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+  }
+  .hero-lead {
+    max-width: 720px;
+    margin: 0 0 28px;
+    font-size: clamp(1rem, 1.8vw, 1.12rem);
+    color: #D6DEE2;
+    line-height: 1.75;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--ochre);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(185, 74, 47, 0.35);
+  }
+  .btn-primary:hover { background: #A33F26; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    color: #F4F2EC;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+  /* Hero KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .kpi-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 15px 16px;
+    backdrop-filter: blur(6px);
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.25;
+  }
+  .kpi-lbl {
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: #C7D3D9;
+  }
+
+  /* Sections */
+  section {
+    padding: 58px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+  .section-head { margin-bottom: 28px; }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ochre);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .section-head h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 780px;
+    font-size: 0.98rem;
+  }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+  /* Overview Metadata Table */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 26px;
+    margin-bottom: 22px;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .meta-k {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  .meta-v {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+
+  /* Callouts */
+  .callout {
+    margin-top: 18px;
+    padding: 15px 18px;
+    border-radius: 10px;
+    border-left: 4px solid var(--amber);
+    background: var(--amber-soft);
+    color: #543408;
+    font-size: 0.92rem;
+  }
+  .callout-blue {
+    border-left-color: var(--ocean);
+    background: var(--ocean-soft);
+    color: #163E59;
+  }
+  .callout strong { color: inherit; }
+
+  /* SVG Chart container */
+  .chart-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 14px;
+  }
+  .chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .chart-caption {
+    margin: 10px 4px 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Principle list */
+  .principle-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .principle-item {
+    display: flex;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .p-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .principle-item h3 {
+    margin: 0 0 4px;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  .principle-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  /* Equations Strip */
+  .eq-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .eq-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+    text-align: center;
+  }
+  .eq-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .eq-math {
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Instrument Cards */
+  .inst-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .inst-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--ocean-soft);
+    color: var(--ocean);
+  }
+  .inst-badge.ochre { background: var(--ochre-soft); color: var(--ochre); }
+  .inst-badge.moss { background: var(--moss-soft); color: var(--moss); }
+  .inst-card h3 { margin: 2px 0 0; font-size: 1.05rem; color: var(--ink); }
+  .inst-card p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+  .inst-specs {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.84rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+  .inst-specs li { margin-bottom: 4px; }
+
+  /* Workflow Steps */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .step-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--ocean);
+  }
+  .step-card:nth-child(even)::before { background: var(--ochre); }
+  .step-index {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .step-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .step-card p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+  /* Pure CSS Interactive Tabs */
+  .tabs-wrap {
+    margin-top: 10px;
+  }
+  .tab-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tab-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tab-labels label {
+    cursor: pointer;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all 0.16s ease;
+    user-select: none;
+  }
+  .tab-labels label:hover {
+    border-color: var(--ocean);
+    color: var(--ocean);
+  }
+  #tab-tx:checked ~ .tab-labels label[for="tab-tx"],
+  #tab-snr:checked ~ .tab-labels label[for="tab-snr"],
+  #tab-stab:checked ~ .tab-labels label[for="tab-stab"],
+  #tab-lat:checked ~ .tab-labels label[for="tab-lat"] {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+    box-shadow: 0 4px 12px rgba(21, 37, 46, 0.2);
+  }
+  .tab-panel { display: none; }
+  #tab-tx:checked ~ .tab-panels .panel-tx,
+  #tab-snr:checked ~ .tab-panels .panel-snr,
+  #tab-stab:checked ~ .tab-panels .panel-stab,
+  #tab-lat:checked ~ .tab-panels .panel-lat {
+    display: block;
+    animation: fadeIn 0.22s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stat Mini Cards */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 6px;
+  }
+  .stat-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .stat-num.ochre { color: var(--ochre); }
+  .stat-num.ocean { color: var(--ocean); }
+  .stat-num.moss { color: var(--moss); }
+  .stat-desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* Analysis 3-point summary cards */
+  .analysis-notes {
+    margin-top: 26px;
+    display: grid;
+    gap: 16px;
+  }
+  .analysis-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ink);
+    border-radius: 10px;
+    padding: 18px 22px;
+  }
+  .analysis-item.ochre { border-left-color: var(--ochre); }
+  .analysis-item.ocean { border-left-color: var(--ocean); }
+  .analysis-item.moss { border-left-color: var(--moss); }
+  .analysis-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+  .analysis-item p, .analysis-item li { font-size: 0.93rem; color: var(--ink-2); }
+  .analysis-item ul { margin: 8px 0 0; padding-left: 20px; }
+  .analysis-item li { margin-bottom: 5px; }
+
+  /* Expandable Tables */
+  details.data-details {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  details.data-details summary {
+    cursor: pointer;
+    padding: 13px 18px;
+    font-weight: 700;
+    font-size: 0.93rem;
+    color: var(--ink);
+    background: var(--surface-soft);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.data-details summary::-webkit-details-marker { display: none; }
+  details.data-details summary::after {
+    content: "＋ 展開";
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ocean);
+  }
+  details.data-details[open] summary::after { content: "－ 收合"; }
+  .table-wrap {
+    overflow-x: auto;
+    padding: 12px 16px 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #EAE6DC;
+    text-align: right;
+  }
+  th:first-child, td:first-child,
+  th:last-child, td:last-child { text-align: left; }
+  thead th {
+    background: #F4F1EA;
+    color: var(--ink);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    border-bottom: 2px solid var(--border);
+  }
+  tbody tr:hover { background: #FAF8F3; }
+  td.pass { color: var(--moss); font-weight: 700; }
+  td.fail { color: var(--ochre); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .badge-ok { background: var(--moss-soft); color: var(--moss); }
+  .badge-mid { background: var(--ocean-soft); color: var(--ocean); }
+  .badge-warn { background: var(--ochre-soft); color: var(--ochre); }
+
+  /* Reflection quote card */
+  .reflection-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .reflection-card::before {
+    content: "“";
+    position: absolute;
+    top: 8px;
+    left: 18px;
+    font-size: 4rem;
+    line-height: 1;
+    color: rgba(185, 74, 47, 0.16);
+    font-family: Georgia, serif;
+    pointer-events: none;
+  }
+  .reflection-card p {
+    position: relative;
+    margin: 0 0 14px;
+    font-size: 1rem;
+    color: var(--ink-2);
+  }
+  .reflection-card p:last-child { margin-bottom: 0; }
+  .details-prose {
+    padding: 16px 22px 20px;
+    font-size: 0.94rem;
+    color: var(--ink-2);
+  }
+  .details-prose p { margin: 0 0 12px; }
+  .details-prose p:last-child { margin-bottom: 0; }
+
+  /* Research domain cards */
+  .research-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .research-card h3 {
+    margin: 6px 0 8px;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .research-card p {
+    margin: 0;
+    font-size: 0.91rem;
+    color: var(--ink-2);
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: #C7D3D9;
+    padding: 36px 0 42px;
+    font-size: 0.88rem;
+  }
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  footer strong { color: #FFFFFF; }
+  footer p { margin: 4px 0; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .kpi-grid, .eq-grid, .stat-row, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .grid-2, .grid-3, .grid-4, .steps-grid, .principle-list, .meta-grid, .eq-grid, .stat-row, .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero { padding: 48px 0 42px; }
+    section { padding: 42px 0; }
+    .card, .reflection-card { padding: 18px; }
+    .nav-links { gap: 4px 12px; font-size: 0.84rem; }
+  }
+  @media print {
+    .topnav, .hero-actions { display: none; }
+    .hero { background: #15252E !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 18px; }
+    .tab-labels { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="主導覽列">
+  <div class="container topnav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M2 13h4l2.5-6 3.5 12 3-9 2.5 3H22" stroke="#E7B7A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>岳｜地球科學研究</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">實習總覽</a>
+      <a href="#theory">原理與儀器</a>
+      <a href="#workflow">實驗步驟</a>
+      <a href="#analysis">資料分析</a>
+      <a href="#reflection">實驗心得</a>
+      <a href="#research">研究脈絡</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <svg class="hero-bg-svg" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,130 C240,80 480,170 720,120 C960,70 1200,155 1440,115 L1440,200 L0,200 Z" fill="#B94A2F"/>
+    <path d="M0,155 C260,115 520,190 780,145 C1040,100 1260,175 1440,145 L1440,200 L0,200 Z" fill="#7FA9C2"/>
+    <polyline points="0,95 140,95 170,70 190,118 212,50 235,130 258,82 280,98 460,98 485,84 505,112 528,62 552,126 575,92 600,98 860,98 890,74 912,122 935,58 958,128 982,86 1005,98 1440,98" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  </svg>
+  <div class="container hero-content">
+    <span class="eyebrow">Earth Science Research · Applied Geophysics</span>
+    <h1>岳｜地球科學研究與淺層折射震測紀錄</h1>
+    <p class="hero-lead">
+      臺北市立大學地球環境暨生物資源學系野外實習與科學資料分析筆記。本頁完整記錄
+      <strong style="color:#FFFFFF;">202610_UTELS 淺層折射震測實驗</strong>之儀器架構、物理原理、施測步驟、
+      288 道向量波形定量分析（初達波判讀、12 dB 訊噪比篩選、參數穩定度與互易性檢驗）與實驗心得。
+    </p>
+    <div class="hero-actions">
+      <a href="#analysis" class="btn btn-primary">瀏覽資料分析與圖表</a>
+      <a href="#theory" class="btn btn-ghost">檢視原理與儀器介紹</a>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">24 站 / 46 m</div>
+        <div class="kpi-lbl">測站間距 2 m（由北向南佈設）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">12 砲 / 288 道</div>
+        <div class="kpi-lbl">鐵鎚震源間距 4 m（Shot 101–112）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0.25 ms</div>
+        <div class="kpi-lbl">取樣間隔（fs = 4,000 Hz，無濾波）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">~1.8–2.2 m</div>
+        <div class="kpi-lbl">Shot 106 初步推估第一層厚度 h</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. Overview -->
+  <section id="overview">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">01 / Field Survey Overview</span>
+        <h2>實習總覽與測線配置（202610_UTELS）</h2>
+        <p>彙整自 2026 年 10 月 7 日臺北市立大學圖書館後方野外探勘紀錄表與 12 頁震測波形輸出檔案，並進行觀測幾何與紀錄完整性檢核。</p>
+      </div>
+      <div class="card">
+        <div class="meta-grid">
+          <div class="meta-item"><span class="meta-k">測區與方向</span><span class="meta-v">臺北市立大學圖書館後方｜由北向南</span></div>
+          <div class="meta-item"><span class="meta-k">測線名稱與日期</span><span class="meta-v"><span class="mono">202610_UTELS</span>｜2026/10/07（民國 115 年 10 月 7 日）日間</span></div>
+          <div class="meta-item"><span class="meta-k">天氣與工作人力</span><span class="meta-v">晴｜記錄員：小郭｜工作人數：20 人</span></div>
+          <div class="meta-item"><span class="meta-k">測站與震源配置</span><span class="meta-v">24 站（0–46 m，間距 2 m）｜12 砲（0–44 m，間距 4 m）</span></div>
+          <div class="meta-item"><span class="meta-k">震源與紀錄儀器</span><span class="meta-v">大鐵鎚敲擊鐵板｜Geometrics Geode 生態系 <span class="mono">NZ 24</span>（24 道）</span></div>
+          <div class="meta-item"><span class="meta-k">取樣與濾波設定</span><span class="meta-v">取樣 <span class="mono">0.25 ms</span>、長度 <span class="mono">0.5 s</span>｜Low Cut / High Cut / Notch 皆 <span class="mono">NO</span></span></div>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 760 150" class="chart-svg" role="img" aria-label="202610_UTELS 測線幾何配置圖">
+<rect x="46" y="66" width="678" height="8" rx="4" fill="#DDD7CA"/>
+<line x1="46" y1="70" x2="724" y2="70" stroke="#7A7265" stroke-width="1.5"/>
+<line x1="75.47826086956522" y1="22" x2="694.5217391304348" y2="22" stroke="#15252E" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="694.5217391304348,22 686.5217391304348,17.5 686.5217391304348,26.5" fill="#15252E"/>
+<text x="46.0" y="16" font-size="11" font-weight="700" fill="#15252E" text-anchor="middle">N（北端 0 m）</text>
+<text x="385.0" y="16" font-size="10.5" fill="#4A5560" text-anchor="middle">測線方向：由北向南（總長 46 m，24 站，間距 2 m）</text>
+<text x="724.0" y="16" font-size="11" font-weight="700" fill="#15252E" text-anchor="middle">S（46 m）</text>
+<line x1="46.0" y1="70" x2="46.0" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="46.0" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="46.0" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">0</text>
+<line x1="75.5" y1="70" x2="75.5" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="75.5" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="105.0" y1="70" x2="105.0" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="105.0" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="105.0" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">4</text>
+<line x1="134.4" y1="70" x2="134.4" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="134.4" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="163.9" y1="70" x2="163.9" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="163.9" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="163.9" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">8</text>
+<line x1="193.4" y1="70" x2="193.4" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="193.4" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="222.9" y1="70" x2="222.9" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="222.9" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="222.9" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">12</text>
+<line x1="252.3" y1="70" x2="252.3" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="252.3" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="281.8" y1="70" x2="281.8" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="281.8" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="281.8" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">16</text>
+<line x1="311.3" y1="70" x2="311.3" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="311.3" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="340.8" y1="70" x2="340.8" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="340.8" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="340.8" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">20</text>
+<line x1="370.3" y1="70" x2="370.3" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="370.3" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="399.7" y1="70" x2="399.7" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="399.7" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="399.7" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">24</text>
+<line x1="429.2" y1="70" x2="429.2" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="429.2" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="458.7" y1="70" x2="458.7" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="458.7" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="458.7" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">28</text>
+<line x1="488.2" y1="70" x2="488.2" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="488.2" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="517.7" y1="70" x2="517.7" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="517.7" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="517.7" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">32</text>
+<line x1="547.1" y1="70" x2="547.1" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="547.1" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="576.6" y1="70" x2="576.6" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="576.6" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="576.6" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">36</text>
+<line x1="606.1" y1="70" x2="606.1" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="606.1" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="635.6" y1="70" x2="635.6" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="635.6" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="635.6" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">40</text>
+<line x1="665.0" y1="70" x2="665.0" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="665.0" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<line x1="694.5" y1="70" x2="694.5" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="694.5" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="694.5" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">44</text>
+<line x1="724.0" y1="70" x2="724.0" y2="88" stroke="#1D5F8A" stroke-width="1.8"/>
+<circle cx="724.0" cy="64" r="4.5" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="724.0" y="106" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">46</text>
+<polygon points="46.0,54 41.5,44 50.5,44" fill="#B94A2F"/>
+<text x="46.0" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">101</text>
+<polygon points="105.0,54 100.5,44 109.5,44" fill="#B94A2F"/>
+<text x="105.0" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">102</text>
+<polygon points="163.9,54 159.4,44 168.4,44" fill="#B94A2F"/>
+<text x="163.9" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">103</text>
+<polygon points="222.9,54 218.4,44 227.4,44" fill="#B94A2F"/>
+<text x="222.9" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">104</text>
+<polygon points="281.8,54 277.3,44 286.3,44" fill="#B94A2F"/>
+<text x="281.8" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">105</text>
+<polygon points="340.8,54 336.3,44 345.3,44" fill="#B94A2F"/>
+<text x="340.8" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">106</text>
+<polygon points="399.7,54 395.2,44 404.2,44" fill="#B94A2F"/>
+<text x="399.7" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">107</text>
+<polygon points="458.7,54 454.2,44 463.2,44" fill="#B94A2F"/>
+<text x="458.7" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">108</text>
+<polygon points="517.7,54 513.2,44 522.2,44" fill="#B94A2F"/>
+<text x="517.7" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">109</text>
+<polygon points="576.6,54 572.1,44 581.1,44" fill="#B94A2F"/>
+<text x="576.6" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">110</text>
+<polygon points="635.6,54 631.1,44 640.1,44" fill="#B94A2F"/>
+<text x="635.6" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">111</text>
+<polygon points="694.5,54 690.0,44 699.0,44" fill="#B94A2F"/>
+<text x="694.5" y="39" font-size="8.2" fill="#B94A2F" text-anchor="middle" font-family="monospace">112</text>
+<text x="694.5" y="124" font-size="8.5" fill="#B94A2F" text-anchor="end">※ 末砲 Shot 112 位於 44 m（非 46 m），逆測最大偏移距 44 m</text>
+<polygon points="46,137 41.5,129 50.5,129" fill="#B94A2F"/>
+<text x="56" y="137" font-size="10" fill="#2B3A42">鐵鎚擊震點 Shot 101–112（間距 4 m，近站支距 0 m）</text>
+<circle cx="336" cy="133" r="4.5" fill="#1D5F8A"/>
+<text x="346" y="137" font-size="10" fill="#2B3A42">垂直受波器 RCV 1–24（間距 2 m）</text>
+<text x="724" y="106" font-size="9" fill="#4A5560" text-anchor="start">(m)</text>
+</svg>
+          <p class="chart-caption">
+            圖 1：測線幾何配置示意圖。每砲皆直接擊打於對應測站正上方（最小偏移距 0 m）；北端正測 Shot 101 最大偏移距為 46 m，南端逆測 Shot 112 位於 44 m，最大偏移距為 44 m。
+          </p>
+        </div>
+        <div class="callout">
+          <strong>野外紀錄表與資料限制檢核：</strong>
+          ① 紀錄表抬頭沿用範本誤植為「反射震測」，正式報告已更正為<strong>折射震測</strong>；
+          ② 欄位中「近站支距」與「測線記要」（樹根、硬鋪面、水溝蓋位置及每砲疊加次數）留白；
+          ③ PDF 輸出僅截錄前 <span class="mono">0.00–0.10 s</span>（401 取樣點）且具 <span class="mono">±35.42 pt</span> 顯示截波上限，本頁計算屬初步定量分析，正式解釋建議以未截波之原始 <span class="mono">SEG-2</span> 檔案複核。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Theory & Instruments -->
+  <section id="theory">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">02 / Principle &amp; Instruments</span>
+        <h2>實驗原理與核心儀器介紹</h2>
+        <p>折射震測透過人工激發彈性波（主要追蹤最快的 P 波）探測淺層地層速度與厚度，並依「激發 → 感測 → 記錄」流程完成多通道觀測。</p>
+      </div>
+
+      <ul class="principle-list">
+        <li class="principle-item">
+          <span class="p-num">1</span>
+          <div>
+            <h3>震波激發與時間同步</h3>
+            <p>使用鐵鎚敲擊鐵板產生人工震波時，安裝於鎚柄上的觸發感應器同步觸發，將電脈衝送至 Geode 震測儀記錄精確起震零時刻（t = 0）。</p>
+          </div>
+        </li>
+        <li class="principle-item">
+          <span class="p-num">2</span>
+          <div>
+            <h3>震波傳播偵測</h3>
+            <p>震波傳抵地表後由受波器接收，內部透過磁鐵與彈簧懸掛線圈產生相對運動，將微小震動動能轉換成類比電壓訊號。</p>
+          </div>
+        </li>
+        <li class="principle-item">
+          <span class="p-num">3</span>
+          <div>
+            <h3>空間幾何量測</h3>
+            <p>藉由皮尺於地表精確佈設 24 顆測站（間距 2 m）與震源點，確保偏移距與波速計算正確；現場環境與參數同步記錄於野外紀錄表。</p>
+          </div>
+        </li>
+        <li class="principle-item">
+          <span class="p-num">4</span>
+          <div>
+            <h3>雜訊抑制（波形疊加）</h3>
+            <p>於同一炸點多次敲擊並疊加紀錄，可相互抵消隨機背景雜訊（人聲、風吹、環境微動），同時同相增強有效人工震波訊號。</p>
+          </div>
+        </li>
+        <li class="principle-item">
+          <span class="p-num">5</span>
+          <div>
+            <h3>訊號收集與記錄</h3>
+            <p>Geode 震測儀同步多通道接收各站電壓訊號，放大並經 24-bit 數位化後透過網路線傳回電腦，即時繪製波形圖與存檔。</p>
+          </div>
+        </li>
+        <li class="principle-item">
+          <span class="p-num">6</span>
+          <div>
+            <h3>多震源觀測</h3>
+            <p>沿測線每 4 m 設置一個敲擊點（共 12 砲），透過正逆測比對與多位置交叉檢驗，區分真實波速與傾斜界面或橫向不均。</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="card">
+        <div class="chart-box" style="margin-top:0;">
+          <svg viewBox="0 0 720 260" class="chart-svg" role="img" aria-label="臨界折射震測波線幾何示意圖">
+<rect x="40" y="68" width="640" height="84" fill="#EFE7D6"/>
+<rect x="40" y="152" width="640" height="80" fill="#DCE5EC"/>
+<line x1="40" y1="68" x2="680" y2="68" stroke="#15252E" stroke-width="2"/>
+<line x1="40" y1="152" x2="680" y2="152" stroke="#1D5F8A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="54" y="102" font-size="11.5" font-weight="700" fill="#6E5233">第一層（表土／回填層）V₁</text>
+<text x="54" y="120" font-size="10" fill="#7C6347">本次初估：~291–308 m/s，厚度 h ≈ 1.8–2.2 m</text>
+<text x="54" y="185" font-size="11.5" font-weight="700" fill="#174566">第二層（較緊實土層／墊層）V₂ &gt; V₁</text>
+<text x="54" y="203" font-size="10" fill="#2A5878">本次初估：~727–879 m/s（Shot 106 雙向）</text>
+<polygon points="100,68 92,52 108,52" fill="#B94A2F"/>
+<text x="100" y="42" font-size="11" font-weight="700" fill="#B94A2F" text-anchor="middle">震源（鐵鎚）</text>
+<rect x="206" y="58" width="8" height="10" rx="2" fill="#15252E"/>
+<line x1="210" y1="68" x2="210" y2="78" stroke="#15252E" stroke-width="1.6"/>
+<rect x="306" y="58" width="8" height="10" rx="2" fill="#15252E"/>
+<line x1="310" y1="68" x2="310" y2="78" stroke="#15252E" stroke-width="1.6"/>
+<rect x="416" y="58" width="8" height="10" rx="2" fill="#15252E"/>
+<line x1="420" y1="68" x2="420" y2="78" stroke="#15252E" stroke-width="1.6"/>
+<rect x="526" y="58" width="8" height="10" rx="2" fill="#15252E"/>
+<line x1="530" y1="68" x2="530" y2="78" stroke="#15252E" stroke-width="1.6"/>
+<rect x="621" y="58" width="8" height="10" rx="2" fill="#15252E"/>
+<line x1="625" y1="68" x2="625" y2="78" stroke="#15252E" stroke-width="1.6"/>
+<line x1="106" y1="64" x2="306" y2="64" stroke="#B94A2F" stroke-width="2.6"/>
+<polygon points="310,64 300,59.5 300,68.5" fill="#B94A2F"/>
+<text x="206" y="47" font-size="10.5" font-weight="700" fill="#B94A2F" text-anchor="middle">直達波 (Direct Wave, V₁)</text>
+<line x1="100" y1="68" x2="148" y2="152" stroke="#1D5F8A" stroke-width="2.4"/>
+<line x1="148" y1="152" x2="577" y2="152" stroke="#1D5F8A" stroke-width="3.2"/>
+<line x1="372" y1="152" x2="420" y2="68" stroke="#1D5F8A" stroke-width="2.1"/>
+<circle cx="396.0" cy="110.0" r="2.2" fill="#1D5F8A"/>
+<line x1="482" y1="152" x2="530" y2="68" stroke="#1D5F8A" stroke-width="2.1"/>
+<circle cx="506.0" cy="110.0" r="2.2" fill="#1D5F8A"/>
+<line x1="577" y1="152" x2="625" y2="68" stroke="#1D5F8A" stroke-width="2.1"/>
+<circle cx="601.0" cy="110.0" r="2.2" fill="#1D5F8A"/>
+<line x1="148" y1="108" x2="148" y2="165" stroke="#4A5560" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M 134,128 A 28,28 0 0,1 148,124" fill="none" stroke="#1D5F8A" stroke-width="1.5"/>
+<text x="126" y="122" font-size="10.5" font-weight="700" fill="#1D5F8A" text-anchor="end">iᶜ</text>
+<line x1="660" y1="68" x2="660" y2="152" stroke="#2C6E58" stroke-width="1.6"/>
+<polygon points="660,68 656,76 664,76" fill="#2C6E58"/>
+<polygon points="660,152 656,144 664,144" fill="#2C6E58"/>
+<text x="653" y="114" font-size="11" font-weight="700" fill="#2C6E58" text-anchor="end">h</text>
+<text x="395" y="168" font-size="10.5" font-weight="700" fill="#1D5F8A" text-anchor="middle">沿界面以 V₂ 高速滑行之首波（Head Wave）</text>
+<text x="206" y="25" font-size="9.5" fill="#4A5560" text-anchor="middle">（近站空窗區：無折射波先行）</text>
+<text x="520" y="42" font-size="10.5" font-weight="700" fill="#1D5F8A" text-anchor="middle">臨界折射波超車區（&gt; Xᶜ ≈ 5.7–6.1 m）</text>
+<line x1="365" y1="54" x2="365" y2="76" stroke="#2C6E58" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="365" y="48" font-size="9.5" font-weight="700" fill="#2C6E58" text-anchor="middle">Xᶜ</text>
+<text x="54" y="248" font-size="9.5" fill="#4A5560">司乃耳定律：sin(iᶜ) = V₁ / V₂（折射角 = 90°）｜需滿足下層波速大於上層（V₂ &gt; V₁）</text>
+</svg>
+        </div>
+        <div class="eq-grid">
+          <div class="eq-card">
+            <div class="eq-name">臨界角條件（V₂ &gt; V₁）</div>
+            <div class="eq-math">sin i<sub>c</sub> = V₁ / V₂</div>
+          </div>
+          <div class="eq-card">
+            <div class="eq-name">直達波走時</div>
+            <div class="eq-math">T<sub>d</sub> = X / V₁</div>
+          </div>
+          <div class="eq-card">
+            <div class="eq-name">臨界折射波走時</div>
+            <div class="eq-math">T<sub>r</sub> = X / V₂ + T<sub>i</sub></div>
+          </div>
+          <div class="eq-card">
+            <div class="eq-name">第一層厚度（截距法）</div>
+            <div class="eq-math">h = (T<sub>i</sub>/2)·V₁V₂ / √(V₂²−V₁²)</div>
+          </div>
+        </div>
+        <div class="callout callout-blue" style="margin-top:16px;">
+          <strong>折射震測兩大理論限制：</strong>
+          若出現<strong>低速層（V₂ &lt; V₁）</strong>將無法產生臨界折射波；若夾層太薄或速度差過小，則易成為<strong>隱藏層（Hidden layer）</strong>而無法在初達波圖上辨識。
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:22px;">
+        <article class="inst-card">
+          <span class="inst-badge ocean">核心主機</span>
+          <h3>Geometrics Geode（NZ 24）</h3>
+          <p>輕巧防水的模組化分散式工程震測儀，將受波器收到的微弱地面震動就地放大並數位化，透過乙太網路線傳至筆電或 StrataVisor NZ 主機。</p>
+          <ul class="inst-specs">
+            <li>• 單機 8/12/16/24 道，擴充可逾 1,000 道</li>
+            <li>• 24-bit A/D，動態範圍 <span class="mono">144 dB</span></li>
+            <li>• 雜訊底限 <span class="mono">0.20 µV</span>，標準 <span class="mono">SEG-2</span> 格式</li>
+            <li>• 重 <span class="mono">3.6 kg</span>、防水防撞、12V 電瓶供電</li>
+          </ul>
+        </article>
+        <article class="inst-card">
+          <span class="inst-badge ochre">震動感測</span>
+          <h3>受波器（Geophone）</h3>
+          <p>像插在土裡的「地下麥克風」，免插電。內部磁鐵與彈簧懸掛線圈因地面震動錯開切割磁力線，產生與質點速度成正比的感應電壓。</p>
+          <ul class="inst-specs">
+            <li>• 常見 10 Hz 垂直型（折射／反射主力）</li>
+            <li>• 4.5 Hz 適用表面波（MASW）；另有 3C 型</li>
+            <li>• 須垂直插緊土壤，傾角 ≤ 10°–15°</li>
+            <li>• 避開硬鋪面耦合不良與人員走動干擾</li>
+          </ul>
+        </article>
+        <article class="inst-card">
+          <span class="inst-badge moss">人工震源</span>
+          <h3>大鐵鎚、鐵板與觸發線</h3>
+          <p>重擊墊板產生向地下傳播的彈性波（以 P 波為主），鐵板集中衝擊能量並增加地表耦合；鎚柄觸發開關在敲擊瞬間送出 t = 0 對時訊號。</p>
+          <ul class="inst-specs">
+            <li>• 疊加同步精度可達取樣間隔 1/32</li>
+            <li>• 本次以 4 m 間隔施測 12 個炸點</li>
+            <li>• 需留意鬆土或鐵板耦合延遲誤差</li>
+          </ul>
+        </article>
+        <article class="inst-card">
+          <span class="inst-badge">傳輸與量測</span>
+          <h3>主電纜、介面盒與皮尺</h3>
+          <p>黑色多芯受波主電纜沿測線集中 24 站訊號，經黃色傳輸纜線與白色介面盒送入銀色 Panasonic 筆電即時監看波形與紀錄。</p>
+          <ul class="inst-specs">
+            <li>• 12V（12 Ah）鉛酸電瓶提供野外電源</li>
+            <li>• 白色皮尺／捲尺量測 2 m 測站等間距</li>
+            <li>• 野外紀錄表登記參數、天候與備註</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Workflow -->
+  <section id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">03 / Field Procedure</span>
+        <h2>實驗步驟（6 階段標準流程）</h2>
+        <p>從臺北市立大學圖書館後方測線勘查、器材佈設到室內資料處理的完整作業流程。</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-index">STEP 01</div>
+          <h3>勘查測區與拉設皮尺</h3>
+          <p>選定北市大圖書館後方平坦直線測區，由北向南拉直皮尺標定總長 46 m 的測線位置，確認周遭樹根、鋪面與水溝蓋等環境條件。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-index">STEP 02</div>
+          <h3>佈設受波器與電纜</h3>
+          <p>依 2 m 間距於 0–46 m 垂直插緊 24 顆受波器，沿測線鋪開主電纜，將各站受波器鱷魚夾依序確實夾至對應黃色分接頭。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-index">STEP 03</div>
+          <h3>架設主機、震源與電腦</h3>
+          <p>將主電纜、12V 蓄電池及傳輸線與介面盒接妥至 Geode（NZ 24）震測儀；墊板平放於炸點上並確認鐵鎚觸發線已連接主機。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-index">STEP 04</div>
+          <h3>設定參數與行前測試</h3>
+          <p>筆電設定取樣間隔 0.25 ms、紀錄長度 0.5 s，濾波器（Low Cut / High Cut / Notch）皆設 NO；檢查各道背景雜訊並重插異常測站。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-index">STEP 05</div>
+          <h3>執行擊震與資料記錄</h3>
+          <p>提醒周圍人員站定勿走動干擾；自北端 0 m（Shot 101）起每隔 4 m 向南施測至 44 m（Shot 112），共 12 砲多次疊加並存檔填表。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-index">STEP 06</div>
+          <h3>撤收儀器與室內分析</h3>
+          <p>確認檔案存檔後關閉電源，握住受波器外殼垂直拔出避免硬拉電線，收捲電纜與皮尺；回室進行濾波、初達波拾取與速度構造解釋。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Data Analysis -->
+  <section id="analysis">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">04 / Quantitative Data Analysis</span>
+        <h2>資料分析與互動式視覺化</h2>
+        <p>所有數據與向量波形皆直接擷取自 <span class="mono">202610_UTELS.pdf</span>（12 砲 × 24 道 = 288 道，取樣 0.25 ms）及彙整計算表，點擊分頁即可切換不同分析面向。</p>
+      </div>
+
+      <div class="tabs-wrap">
+        <input class="tab-radio" type="radio" name="analysis-tab" id="tab-tx" checked>
+        <input class="tab-radio" type="radio" name="analysis-tab" id="tab-snr">
+        <input class="tab-radio" type="radio" name="analysis-tab" id="tab-stab">
+        <input class="tab-radio" type="radio" name="analysis-tab" id="tab-lat">
+
+        <div class="tab-labels" role="tablist">
+          <label for="tab-tx">1. 震測圖判讀與 T-X 曲線</label>
+          <label for="tab-snr">2. 12 dB SNR 與濾波效益</label>
+          <label for="tab-stab">3. 穩定度與互易性檢驗</label>
+          <label for="tab-lat">4. 沿測線橫向速度變化</label>
+        </div>
+
+        <div class="tab-panels">
+          <!-- Tab 1: Waveforms & T-X -->
+          <div class="tab-panel panel-tx">
+            <div class="grid-2">
+              <div class="chart-box" style="margin-top:0;"><svg viewBox="0 0 560 390" class="chart-svg" role="img" aria-label="Shot 101（炸點 0 m）初達波判讀｜單向正測">
+<text x="56" y="20" font-size="12.5" font-weight="700" fill="#15252E">Shot 101（炸點 0 m）初達波判讀｜單向正測</text>
+<text x="56" y="34" font-size="9.8" fill="#5A6670">門檻 |tr| &gt; 2 pt；紅線直達波 V₁ ≈ 302 m/s，藍虛線折射波 V₂ ≈ 1,231 m/s（3 pt 為 667 m/s）</text>
+<rect x="56" y="42" width="482" height="302" fill="#FCFBFA" stroke="#D5CFC3" stroke-width="1"/>
+<line x1="56.0" y1="42" x2="56.0" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="56.0" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">0</text>
+<line x1="106.2" y1="42" x2="106.2" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="106.2" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">5</text>
+<line x1="156.4" y1="42" x2="156.4" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="156.4" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">10</text>
+<line x1="206.6" y1="42" x2="206.6" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="206.6" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">15</text>
+<line x1="256.8" y1="42" x2="256.8" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="256.8" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">20</text>
+<line x1="307.0" y1="42" x2="307.0" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="307.0" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">25</text>
+<line x1="357.2" y1="42" x2="357.2" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="357.2" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">30</text>
+<line x1="407.5" y1="42" x2="407.5" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="407.5" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">35</text>
+<line x1="457.7" y1="42" x2="457.7" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="457.7" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">40</text>
+<line x1="507.9" y1="42" x2="507.9" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="507.9" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">45</text>
+<text x="297.0" y="380" font-size="10.5" fill="#2B3A42" text-anchor="middle">時間 Time (ms)</text>
+<text x="15" y="193.0" font-size="10.5" fill="#2B3A42" text-anchor="middle" transform="rotate(-90 15 193.0)">測站位置 Station x (m)</text>
+<defs><clipPath id="clip_0"><rect x="56" y="42" width="482" height="302"/></clipPath></defs>
+<g clip-path="url(#clip_0)">
+<line x1="56" y1="320.2" x2="538" y2="320.2" stroke="#2C6E58" stroke-width="1.3" stroke-opacity="0.65"/>
+<line x1="56" y1="320.2" x2="538" y2="320.2" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,320.2 56.0,320.2 61.0,320.2 66.0,320.2 71.1,320.2 76.1,320.2 81.1,320.2 86.1,310.0 91.1,308.7 96.2,308.7 101.2,308.7 106.2,308.7 111.2,308.7 116.2,308.7 121.3,308.7 126.3,318.6 131.3,320.2 136.3,320.2 141.4,320.2 146.4,320.2 151.4,320.2 156.4,320.2 161.4,320.2 166.5,320.2 171.5,320.2 176.5,320.2 181.5,320.2 186.5,320.2 191.6,320.2 196.6,320.2 201.6,320.2 206.6,320.2 211.6,320.2 216.7,320.2 221.7,320.2 226.7,320.2 231.7,320.2 236.8,320.2 241.8,320.2 246.8,320.2 251.8,318.3 256.8,313.4 261.9,308.7 266.9,308.7 271.9,308.7 276.9,308.7 281.9,308.7 287.0,308.7 292.0,308.7 297.0,308.7 302.0,308.7 307.0,308.7 312.1,308.7 317.1,308.7 322.1,308.7 327.1,308.7 332.1,308.7 337.2,308.7 342.2,308.7 347.2,308.7 352.2,308.7 357.2,308.7 362.3,308.7 367.3,308.7 372.3,308.7 377.3,308.7 382.4,308.7 387.4,308.7 392.4,308.7 397.4,308.7 402.4,308.7 407.5,308.7 412.5,308.7 417.5,308.7 422.5,308.7 427.5,308.7 432.6,308.7 437.6,308.7 442.6,308.7 447.6,308.7 452.6,308.7 457.7,308.7 462.7,308.7 467.7,308.7 472.7,308.7 477.8,308.7 482.8,308.7 487.8,309.8 492.8,310.7 497.8,311.9 502.9,313.0 507.9,314.5 512.9,317.1 517.9,319.2 522.9,320.2 528.0,320.2 533.0,320.2 538.0,320.2 538.0,320.2" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,320.3 61.0,324.1 66.0,331.6 71.1,331.6 76.1,331.6 81.1,331.6 86.1,310.0 91.1,308.7 96.2,308.7 101.2,308.7 106.2,308.7 111.2,308.7 116.2,308.7 121.3,308.7 126.3,318.6 131.3,331.6 136.3,331.6 141.4,331.6 146.4,331.6 151.4,331.6 156.4,331.6 161.4,331.6 166.5,331.6 171.5,331.6 176.5,331.6 181.5,331.6 186.5,331.6 191.6,331.6 196.6,331.6 201.6,331.6 206.6,331.6 211.6,331.0 216.7,331.6 221.7,331.6 226.7,331.6 231.7,329.4 236.8,328.8 241.8,324.5 246.8,322.1 251.8,318.3 256.8,313.4 261.9,308.7 266.9,308.7 271.9,308.7 276.9,308.7 281.9,308.7 287.0,308.7 292.0,308.7 297.0,308.7 302.0,308.7 307.0,308.7 312.1,308.7 317.1,308.7 322.1,308.7 327.1,308.7 332.1,308.7 337.2,308.7 342.2,308.7 347.2,308.7 352.2,308.7 357.2,308.7 362.3,308.7 367.3,308.7 372.3,308.7 377.3,308.7 382.4,308.7 387.4,308.7 392.4,308.7 397.4,308.7 402.4,308.7 407.5,308.7 412.5,308.7 417.5,308.7 422.5,308.7 427.5,308.7 432.6,308.7 437.6,308.7 442.6,308.7 447.6,308.7 452.6,308.7 457.7,308.7 462.7,308.7 467.7,308.7 472.7,308.7 477.8,308.7 482.8,308.7 487.8,309.8 492.8,310.7 497.8,311.9 502.9,313.0 507.9,314.5 512.9,317.1 517.9,319.2 522.9,320.2 528.0,320.6 533.0,321.3 538.0,321.7" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="323.4" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">0</text>
+<line x1="56" y1="288.4" x2="538" y2="288.4" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,288.4 56.0,288.3 61.0,288.4 66.0,288.3 71.1,288.3 76.1,288.3 81.1,288.4 86.1,288.4 91.1,288.2 96.2,288.0 101.2,288.1 106.2,288.2 111.2,288.2 116.2,288.3 121.3,288.4 126.3,288.4 131.3,288.4 136.3,288.4 141.4,288.4 146.4,288.4 151.4,288.4 156.4,288.4 161.4,288.4 166.5,288.4 171.5,288.4 176.5,288.4 181.5,288.4 186.5,288.4 191.6,288.4 196.6,288.4 201.6,288.4 206.6,288.4 211.6,288.1 216.7,286.3 221.7,284.0 226.7,281.2 231.7,278.1 236.8,276.9 241.8,276.9 246.8,276.9 251.8,276.9 256.8,276.9 261.9,276.9 266.9,278.4 271.9,283.4 276.9,288.4 281.9,288.4 287.0,288.4 292.0,288.4 297.0,288.4 302.0,288.4 307.0,288.4 312.1,288.4 317.1,288.4 322.1,288.4 327.1,288.4 332.1,288.4 337.2,283.5 342.2,279.1 347.2,276.9 352.2,276.9 357.2,276.9 362.3,276.9 367.3,276.9 372.3,277.0 377.3,281.2 382.4,286.7 387.4,288.4 392.4,288.4 397.4,288.4 402.4,288.4 407.5,288.4 412.5,288.4 417.5,288.4 422.5,288.4 427.5,288.4 432.6,288.4 437.6,288.4 442.6,288.4 447.6,288.4 452.6,288.4 457.7,288.4 462.7,288.4 467.7,288.4 472.7,286.0 477.8,279.8 482.8,276.9 487.8,276.9 492.8,276.9 497.8,276.9 502.9,276.9 507.9,276.9 512.9,276.9 517.9,276.9 522.9,276.9 528.0,276.9 533.0,276.9 538.0,276.9 538.0,288.4" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,288.3 61.0,288.4 66.0,288.3 71.1,288.3 76.1,288.3 81.1,288.4 86.1,288.5 91.1,288.2 96.2,288.0 101.2,288.1 106.2,288.2 111.2,288.2 116.2,288.3 121.3,288.4 126.3,288.5 131.3,288.6 136.3,288.6 141.4,288.5 146.4,288.4 151.4,288.6 156.4,288.4 161.4,288.5 166.5,288.6 171.5,288.8 176.5,289.0 181.5,289.1 186.5,289.3 191.6,289.6 196.6,289.8 201.6,289.8 206.6,289.3 211.6,288.1 216.7,286.3 221.7,284.0 226.7,281.2 231.7,278.1 236.8,276.9 241.8,276.9 246.8,276.9 251.8,276.9 256.8,276.9 261.9,276.9 266.9,278.4 271.9,283.4 276.9,288.7 281.9,294.1 287.0,298.8 292.0,299.8 297.0,299.8 302.0,299.8 307.0,299.8 312.1,299.8 317.1,299.8 322.1,298.4 327.1,293.5 332.1,288.5 337.2,283.5 342.2,279.1 347.2,276.9 352.2,276.9 357.2,276.9 362.3,276.9 367.3,276.9 372.3,277.0 377.3,281.2 382.4,286.7 387.4,292.5 392.4,298.9 397.4,299.8 402.4,299.8 407.5,299.8 412.5,299.8 417.5,299.8 422.5,299.8 427.5,299.8 432.6,299.8 437.6,299.8 442.6,299.8 447.6,299.8 452.6,299.8 457.7,299.8 462.7,298.0 467.7,292.0 472.7,286.0 477.8,279.8 482.8,276.9 487.8,276.9 492.8,276.9 497.8,276.9 502.9,276.9 507.9,276.9 512.9,276.9 517.9,276.9 522.9,276.9 528.0,276.9 533.0,276.9 538.0,276.9" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="291.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">2</text>
+<line x1="56" y1="256.6" x2="538" y2="256.6" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,256.6 56.0,256.6 61.0,256.6 66.0,256.6 71.1,256.6 76.1,256.6 81.1,256.6 86.1,256.5 91.1,256.5 96.2,256.5 101.2,256.5 106.2,256.5 111.2,256.5 116.2,256.5 121.3,256.5 126.3,256.5 131.3,256.5 136.3,256.5 141.4,256.5 146.4,256.5 151.4,256.5 156.4,256.5 161.4,256.5 166.5,256.5 171.5,256.5 176.5,256.6 181.5,256.4 186.5,256.4 191.6,256.3 196.6,256.5 201.6,256.4 206.6,256.4 211.6,256.4 216.7,256.3 221.7,256.4 226.7,256.5 231.7,256.5 236.8,256.4 241.8,256.5 246.8,256.5 251.8,256.6 256.8,256.6 261.9,256.6 266.9,256.6 271.9,256.6 276.9,256.6 281.9,256.6 287.0,256.6 292.0,256.6 297.0,256.6 302.0,256.6 307.0,256.6 312.1,256.6 317.1,256.6 322.1,256.3 327.1,255.3 332.1,254.3 337.2,253.4 342.2,252.7 347.2,252.1 352.2,251.6 357.2,251.3 362.3,251.0 367.3,250.8 372.3,250.8 377.3,251.0 382.4,251.1 387.4,251.4 392.4,252.0 397.4,252.6 402.4,253.4 407.5,254.2 412.5,255.1 417.5,255.9 422.5,256.6 427.5,256.6 432.6,256.6 437.6,256.6 442.6,256.6 447.6,256.6 452.6,256.6 457.7,256.6 462.7,256.6 467.7,256.6 472.7,256.5 477.8,256.5 482.8,256.6 487.8,256.6 492.8,256.6 497.8,256.6 502.9,256.6 507.9,256.6 512.9,256.6 517.9,256.6 522.9,256.6 528.0,256.6 533.0,256.6 538.0,256.6 538.0,256.6" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,256.6 61.0,256.6 66.0,256.6 71.1,256.6 76.1,256.6 81.1,256.6 86.1,256.5 91.1,256.5 96.2,256.5 101.2,256.5 106.2,256.5 111.2,256.5 116.2,256.5 121.3,256.5 126.3,256.5 131.3,256.5 136.3,256.5 141.4,256.5 146.4,256.5 151.4,256.5 156.4,256.5 161.4,256.5 166.5,256.5 171.5,256.5 176.5,256.7 181.5,256.4 186.5,256.4 191.6,256.3 196.6,256.5 201.6,256.4 206.6,256.4 211.6,256.4 216.7,256.3 221.7,256.4 226.7,256.5 231.7,256.5 236.8,256.4 241.8,256.5 246.8,256.5 251.8,256.7 256.8,257.0 261.9,257.3 266.9,257.7 271.9,258.2 276.9,258.6 281.9,259.0 287.0,259.2 292.0,259.2 297.0,259.2 302.0,258.9 307.0,258.5 312.1,258.0 317.1,257.2 322.1,256.3 327.1,255.3 332.1,254.3 337.2,253.4 342.2,252.7 347.2,252.1 352.2,251.6 357.2,251.3 362.3,251.0 367.3,250.8 372.3,250.8 377.3,251.0 382.4,251.1 387.4,251.4 392.4,252.0 397.4,252.6 402.4,253.4 407.5,254.2 412.5,255.1 417.5,255.9 422.5,256.6 427.5,257.2 432.6,257.6 437.6,257.9 442.6,257.9 447.6,257.8 452.6,257.6 457.7,257.2 462.7,256.9 467.7,256.6 472.7,256.5 477.8,256.5 482.8,256.6 487.8,257.0 492.8,257.3 497.8,257.7 502.9,258.0 507.9,258.6 512.9,259.3 517.9,260.0 522.9,260.8 528.0,261.8 533.0,262.9 538.0,264.0" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="259.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">4</text>
+<line x1="56" y1="224.8" x2="538" y2="224.8" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,224.8 56.0,224.8 61.0,224.8 66.0,224.8 71.1,224.8 76.1,224.8 81.1,224.8 86.1,224.8 91.1,224.8 96.2,224.3 101.2,224.1 106.2,224.3 111.2,224.8 116.2,224.8 121.3,224.8 126.3,224.5 131.3,224.4 136.3,224.8 141.4,224.6 146.4,223.7 151.4,224.1 156.4,224.8 161.4,224.8 166.5,224.6 171.5,224.6 176.5,224.8 181.5,224.8 186.5,224.4 191.6,224.3 196.6,224.6 201.6,224.5 206.6,224.5 211.6,224.8 216.7,224.8 221.7,224.8 226.7,224.7 231.7,224.5 236.8,224.6 241.8,224.7 246.8,224.6 251.8,224.8 256.8,224.8 261.9,224.8 266.9,224.8 271.9,224.8 276.9,224.8 281.9,224.6 287.0,224.4 292.0,224.4 297.0,224.7 302.0,224.8 307.0,224.8 312.1,224.8 317.1,224.8 322.1,224.8 327.1,224.8 332.1,224.8 337.2,224.8 342.2,224.8 347.2,224.8 352.2,224.8 357.2,224.8 362.3,224.8 367.3,224.8 372.3,224.1 377.3,223.2 382.4,222.4 387.4,221.9 392.4,221.7 397.4,221.7 402.4,221.7 407.5,221.8 412.5,222.0 417.5,222.2 422.5,222.6 427.5,223.0 432.6,223.6 437.6,224.2 442.6,224.8 447.6,224.8 452.6,224.8 457.7,224.8 462.7,224.8 467.7,224.8 472.7,224.6 477.8,224.2 482.8,223.8 487.8,223.3 492.8,222.8 497.8,222.3 502.9,221.8 507.9,221.5 512.9,221.4 517.9,221.7 522.9,222.2 528.0,222.8 533.0,223.6 538.0,224.6 538.0,224.8" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,224.8 61.0,224.8 66.0,224.8 71.1,224.8 76.1,224.8 81.1,224.8 86.1,224.9 91.1,224.8 96.2,224.3 101.2,224.1 106.2,224.3 111.2,225.4 116.2,226.2 121.3,225.5 126.3,224.5 131.3,224.4 136.3,225.0 141.4,224.6 146.4,223.7 151.4,224.1 156.4,225.3 161.4,225.3 166.5,224.6 171.5,224.6 176.5,225.0 181.5,224.8 186.5,224.4 191.6,224.3 196.6,224.6 201.6,224.5 206.6,224.5 211.6,225.0 216.7,225.3 221.7,225.1 226.7,224.7 231.7,224.5 236.8,224.6 241.8,224.7 246.8,224.6 251.8,224.8 256.8,225.0 261.9,225.0 266.9,224.8 271.9,224.8 276.9,224.8 281.9,224.6 287.0,224.4 292.0,224.4 297.0,224.7 302.0,224.8 307.0,225.1 312.1,225.5 317.1,225.9 322.1,226.3 327.1,226.4 332.1,226.5 337.2,226.5 342.2,226.6 347.2,226.6 352.2,226.4 357.2,226.1 362.3,225.6 367.3,225.0 372.3,224.1 377.3,223.2 382.4,222.4 387.4,221.9 392.4,221.7 397.4,221.7 402.4,221.7 407.5,221.8 412.5,222.0 417.5,222.2 422.5,222.6 427.5,223.0 432.6,223.6 437.6,224.2 442.6,224.8 447.6,225.2 452.6,225.4 457.7,225.4 462.7,225.1 467.7,224.9 472.7,224.6 477.8,224.2 482.8,223.8 487.8,223.3 492.8,222.8 497.8,222.3 502.9,221.8 507.9,221.5 512.9,221.4 517.9,221.7 522.9,222.2 528.0,222.8 533.0,223.6 538.0,224.6" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="228.0" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">6</text>
+<line x1="56" y1="193.0" x2="538" y2="193.0" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,193.0 56.0,193.0 61.0,193.0 66.0,193.0 71.1,193.0 76.1,193.0 81.1,192.9 86.1,192.9 91.1,192.9 96.2,192.9 101.2,192.9 106.2,192.9 111.2,192.9 116.2,192.9 121.3,192.9 126.3,192.9 131.3,192.9 136.3,192.9 141.4,192.9 146.4,192.8 151.4,192.8 156.4,192.9 161.4,192.9 166.5,192.8 171.5,192.7 176.5,192.8 181.5,192.9 186.5,193.0 191.6,192.9 196.6,192.8 201.6,192.8 206.6,193.0 211.6,192.9 216.7,192.8 221.7,192.8 226.7,192.8 231.7,192.9 236.8,192.9 241.8,192.8 246.8,192.8 251.8,192.8 256.8,192.8 261.9,192.8 266.9,192.7 271.9,192.7 276.9,192.8 281.9,192.8 287.0,192.8 292.0,193.0 297.0,193.0 302.0,192.9 307.0,193.0 312.1,193.0 317.1,193.0 322.1,193.0 327.1,193.0 332.1,193.0 337.2,193.0 342.2,193.0 347.2,193.0 352.2,193.0 357.2,193.0 362.3,193.0 367.3,193.0 372.3,193.0 377.3,193.0 382.4,193.0 387.4,193.0 392.4,193.0 397.4,193.0 402.4,192.7 407.5,192.3 412.5,191.9 417.5,191.4 422.5,191.1 427.5,190.7 432.6,190.5 437.6,190.3 442.6,190.3 447.6,190.2 452.6,190.2 457.7,190.3 462.7,190.3 467.7,190.6 472.7,190.7 477.8,190.9 482.8,191.1 487.8,191.3 492.8,191.4 497.8,191.5 502.9,191.6 507.9,191.7 512.9,191.9 517.9,192.1 522.9,192.4 528.0,192.7 533.0,193.0 538.0,193.0 538.0,193.0" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,193.0 61.0,193.0 66.0,193.0 71.1,193.0 76.1,193.0 81.1,192.9 86.1,192.9 91.1,192.9 96.2,192.9 101.2,192.9 106.2,192.9 111.2,192.9 116.2,192.9 121.3,192.9 126.3,192.9 131.3,192.9 136.3,192.9 141.4,192.9 146.4,192.8 151.4,192.8 156.4,192.9 161.4,192.9 166.5,192.8 171.5,192.7 176.5,192.8 181.5,192.9 186.5,193.0 191.6,192.9 196.6,192.8 201.6,192.8 206.6,193.0 211.6,192.9 216.7,192.8 221.7,192.8 226.7,192.8 231.7,192.9 236.8,192.9 241.8,192.8 246.8,192.8 251.8,192.8 256.8,192.8 261.9,192.8 266.9,192.7 271.9,192.7 276.9,192.8 281.9,192.8 287.0,192.8 292.0,193.0 297.0,193.1 302.0,192.9 307.0,193.1 312.1,193.2 317.1,193.2 322.1,193.5 327.1,193.7 332.1,193.6 337.2,193.8 342.2,194.1 347.2,194.2 352.2,194.4 357.2,194.5 362.3,194.5 367.3,194.6 372.3,194.5 377.3,194.4 382.4,194.1 387.4,193.9 392.4,193.6 397.4,193.1 402.4,192.7 407.5,192.3 412.5,191.9 417.5,191.4 422.5,191.1 427.5,190.7 432.6,190.5 437.6,190.3 442.6,190.3 447.6,190.2 452.6,190.2 457.7,190.3 462.7,190.3 467.7,190.6 472.7,190.7 477.8,190.9 482.8,191.1 487.8,191.3 492.8,191.4 497.8,191.5 502.9,191.6 507.9,191.7 512.9,191.9 517.9,192.1 522.9,192.4 528.0,192.7 533.0,193.1 538.0,193.5" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="196.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">8</text>
+<line x1="56" y1="161.2" x2="538" y2="161.2" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,161.2 56.0,160.9 61.0,160.9 66.0,161.2 71.1,161.1 76.1,161.1 81.1,161.0 86.1,160.9 91.1,160.9 96.2,160.9 101.2,160.9 106.2,160.9 111.2,160.9 116.2,160.9 121.3,160.9 126.3,160.9 131.3,160.9 136.3,160.9 141.4,160.9 146.4,161.0 151.4,161.0 156.4,161.0 161.4,161.0 166.5,161.0 171.5,161.0 176.5,161.0 181.5,161.0 186.5,161.1 191.6,161.1 196.6,161.1 201.6,161.1 206.6,161.1 211.6,161.1 216.7,161.1 221.7,161.1 226.7,161.1 231.7,161.1 236.8,161.1 241.8,161.1 246.8,161.1 251.8,161.1 256.8,161.1 261.9,161.1 266.9,161.1 271.9,161.0 276.9,161.0 281.9,161.0 287.0,161.0 292.0,161.0 297.0,161.0 302.0,161.1 307.0,161.1 312.1,161.2 317.1,161.2 322.1,161.2 327.1,161.2 332.1,161.2 337.2,161.2 342.2,161.2 347.2,161.2 352.2,161.2 357.2,161.2 362.3,161.2 367.3,161.2 372.3,161.2 377.3,161.2 382.4,161.2 387.4,161.2 392.4,161.2 397.4,161.2 402.4,161.2 407.5,161.2 412.5,161.2 417.5,161.2 422.5,161.2 427.5,161.2 432.6,161.2 437.6,161.2 442.6,161.0 447.6,160.5 452.6,160.1 457.7,159.7 462.7,159.2 467.7,158.9 472.7,158.6 477.8,158.4 482.8,158.3 487.8,158.3 492.8,158.3 497.8,158.3 502.9,158.4 507.9,158.6 512.9,158.9 517.9,158.9 522.9,159.0 528.0,159.0 533.0,159.3 538.0,159.4 538.0,161.2" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,160.9 61.0,160.9 66.0,161.2 71.1,161.1 76.1,161.1 81.1,161.0 86.1,160.9 91.1,160.9 96.2,160.9 101.2,160.9 106.2,160.9 111.2,160.9 116.2,160.9 121.3,160.9 126.3,160.9 131.3,160.9 136.3,160.9 141.4,160.9 146.4,161.0 151.4,161.0 156.4,161.0 161.4,161.0 166.5,161.0 171.5,161.0 176.5,161.0 181.5,161.0 186.5,161.1 191.6,161.1 196.6,161.1 201.6,161.1 206.6,161.1 211.6,161.1 216.7,161.1 221.7,161.1 226.7,161.1 231.7,161.1 236.8,161.1 241.8,161.1 246.8,161.1 251.8,161.1 256.8,161.1 261.9,161.1 266.9,161.1 271.9,161.0 276.9,161.0 281.9,161.0 287.0,161.0 292.0,161.0 297.0,161.0 302.0,161.1 307.0,161.1 312.1,161.2 317.1,161.3 322.1,161.4 327.1,161.5 332.1,161.6 337.2,161.7 342.2,161.8 347.2,161.9 352.2,161.9 357.2,162.3 362.3,162.1 367.3,162.2 372.3,161.9 377.3,162.2 382.4,162.4 387.4,162.6 392.4,162.7 397.4,162.7 402.4,162.6 407.5,162.6 412.5,162.7 417.5,162.7 422.5,162.4 427.5,162.1 432.6,161.8 437.6,161.5 442.6,161.0 447.6,160.5 452.6,160.1 457.7,159.7 462.7,159.2 467.7,158.9 472.7,158.6 477.8,158.4 482.8,158.3 487.8,158.3 492.8,158.3 497.8,158.3 502.9,158.4 507.9,158.6 512.9,158.9 517.9,158.9 522.9,159.0 528.0,159.0 533.0,159.3 538.0,159.4" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="164.4" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">10</text>
+<line x1="56" y1="129.4" x2="538" y2="129.4" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,129.4 56.0,128.1 61.0,129.2 66.0,128.1 71.1,128.1 76.1,128.2 81.1,128.2 86.1,128.2 91.1,128.2 96.2,128.3 101.2,128.3 106.2,128.3 111.2,128.4 116.2,128.4 121.3,128.5 126.3,128.6 131.3,128.7 136.3,128.7 141.4,128.7 146.4,128.7 151.4,128.7 156.4,128.7 161.4,128.8 166.5,128.8 171.5,128.9 176.5,129.0 181.5,129.0 186.5,129.1 191.6,129.1 196.6,129.1 201.6,129.2 206.6,129.2 211.6,129.2 216.7,129.3 221.7,129.3 226.7,129.4 231.7,129.4 236.8,129.4 241.8,129.4 246.8,129.4 251.8,129.4 256.8,129.4 261.9,129.4 266.9,129.4 271.9,129.4 276.9,129.4 281.9,129.4 287.0,129.4 292.0,129.4 297.0,129.4 302.0,129.4 307.0,129.4 312.1,129.4 317.1,129.4 322.1,129.4 327.1,129.4 332.1,129.4 337.2,129.4 342.2,129.4 347.2,129.4 352.2,129.4 357.2,129.4 362.3,129.4 367.3,129.4 372.3,129.4 377.3,129.4 382.4,129.4 387.4,129.4 392.4,129.4 397.4,129.4 402.4,129.4 407.5,129.4 412.5,129.4 417.5,129.4 422.5,129.4 427.5,129.4 432.6,129.4 437.6,129.4 442.6,129.4 447.6,129.4 452.6,129.4 457.7,129.4 462.7,129.4 467.7,129.0 472.7,128.3 477.8,128.0 482.8,127.7 487.8,127.7 492.8,127.4 497.8,127.0 502.9,126.4 507.9,125.8 512.9,125.2 517.9,124.5 522.9,123.9 528.0,123.2 533.0,122.3 538.0,121.4 538.0,129.4" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,128.1 61.0,129.2 66.0,128.1 71.1,128.1 76.1,128.2 81.1,128.2 86.1,128.2 91.1,128.2 96.2,128.3 101.2,128.3 106.2,128.3 111.2,128.4 116.2,128.4 121.3,128.5 126.3,128.6 131.3,128.7 136.3,128.7 141.4,128.7 146.4,128.7 151.4,128.7 156.4,128.7 161.4,128.8 166.5,128.8 171.5,128.9 176.5,129.0 181.5,129.0 186.5,129.1 191.6,129.1 196.6,129.1 201.6,129.2 206.6,129.2 211.6,129.2 216.7,129.3 221.7,129.3 226.7,129.4 231.7,129.4 236.8,129.4 241.8,129.4 246.8,129.5 251.8,129.5 256.8,129.6 261.9,129.6 266.9,129.7 271.9,129.7 276.9,129.7 281.9,129.7 287.0,129.8 292.0,129.7 297.0,129.7 302.0,129.7 307.0,129.7 312.1,129.7 317.1,129.8 322.1,130.0 327.1,130.2 332.1,130.4 337.2,130.5 342.2,130.6 347.2,130.6 352.2,130.6 357.2,130.5 362.3,130.4 367.3,130.4 372.3,130.3 377.3,130.3 382.4,130.4 387.4,130.6 392.4,130.9 397.4,131.2 402.4,131.6 407.5,132.2 412.5,133.0 417.5,132.4 422.5,132.3 427.5,131.8 432.6,131.8 437.6,131.5 442.6,131.7 447.6,130.8 452.6,130.4 457.7,129.8 462.7,129.5 467.7,129.0 472.7,128.3 477.8,128.0 482.8,127.7 487.8,127.7 492.8,127.4 497.8,127.0 502.9,126.4 507.9,125.8 512.9,125.2 517.9,124.5 522.9,123.9 528.0,123.2 533.0,122.3 538.0,121.4" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="132.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">12</text>
+<line x1="56" y1="97.6" x2="538" y2="97.6" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,97.6 56.0,97.6 61.0,97.6 66.0,97.6 71.1,97.6 76.1,97.6 81.1,97.6 86.1,97.6 91.1,97.4 96.2,96.2 101.2,97.6 106.2,97.6 111.2,97.6 116.2,97.6 121.3,90.5 126.3,86.2 131.3,86.2 136.3,93.0 141.4,95.4 146.4,93.3 151.4,95.2 156.4,97.6 161.4,97.6 166.5,97.6 171.5,97.6 176.5,93.8 181.5,94.3 186.5,97.6 191.6,97.6 196.6,97.6 201.6,97.6 206.6,97.6 211.6,97.6 216.7,96.1 221.7,94.5 226.7,94.6 231.7,96.5 236.8,97.6 241.8,97.6 246.8,97.6 251.8,97.6 256.8,95.7 261.9,92.4 266.9,91.4 271.9,93.8 276.9,97.0 281.9,97.6 287.0,97.6 292.0,96.5 297.0,93.7 302.0,91.3 307.0,90.2 312.1,92.0 317.1,97.3 322.1,97.6 327.1,97.6 332.1,95.7 337.2,95.6 342.2,96.1 347.2,95.9 352.2,94.7 357.2,94.5 362.3,96.7 367.3,97.6 372.3,97.6 377.3,97.6 382.4,96.4 387.4,95.3 392.4,96.1 397.4,97.3 402.4,97.6 407.5,97.6 412.5,97.6 417.5,97.6 422.5,97.6 427.5,97.3 432.6,95.8 437.6,96.4 442.6,97.6 447.6,97.6 452.6,97.6 457.7,97.6 462.7,97.6 467.7,97.6 472.7,97.6 477.8,97.6 482.8,97.6 487.8,97.6 492.8,97.5 497.8,96.5 502.9,97.0 507.9,96.5 512.9,94.2 517.9,91.9 522.9,91.7 528.0,93.4 533.0,94.8 538.0,95.8 538.0,97.6" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,98.3 61.0,98.3 66.0,98.5 71.1,98.5 76.1,98.5 81.1,98.3 86.1,97.8 91.1,97.4 96.2,96.2 101.2,100.5 106.2,105.2 111.2,109.0 116.2,105.9 121.3,90.5 126.3,86.2 131.3,86.2 136.3,93.0 141.4,95.4 146.4,93.3 151.4,95.2 156.4,101.9 161.4,107.4 166.5,106.1 171.5,99.1 176.5,93.8 181.5,94.3 186.5,98.1 191.6,102.0 196.6,103.3 201.6,101.9 206.6,99.3 211.6,97.8 216.7,96.1 221.7,94.5 226.7,94.6 231.7,96.5 236.8,98.0 241.8,99.2 246.8,99.9 251.8,99.1 256.8,95.7 261.9,92.4 266.9,91.4 271.9,93.8 276.9,97.0 281.9,99.6 287.0,99.0 292.0,96.5 297.0,93.7 302.0,91.3 307.0,90.2 312.1,92.0 317.1,97.3 322.1,99.3 327.1,97.6 332.1,95.7 337.2,95.6 342.2,96.1 347.2,95.9 352.2,94.7 357.2,94.5 362.3,96.7 367.3,100.2 372.3,101.4 377.3,98.5 382.4,96.4 387.4,95.3 392.4,96.1 397.4,97.3 402.4,99.4 407.5,101.2 412.5,101.8 417.5,101.2 422.5,99.7 427.5,97.3 432.6,95.8 437.6,96.4 442.6,98.5 447.6,100.2 452.6,101.1 457.7,100.3 462.7,99.5 467.7,98.2 472.7,98.4 477.8,98.4 482.8,98.6 487.8,98.3 492.8,97.5 497.8,96.5 502.9,97.0 507.9,96.5 512.9,94.2 517.9,91.9 522.9,91.7 528.0,93.4 533.0,94.8 538.0,95.8" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="100.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">14</text>
+<line x1="56" y1="65.8" x2="538" y2="65.8" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,65.8 56.0,65.8 61.0,65.8 66.0,65.8 71.1,65.8 76.1,65.8 81.1,65.8 86.1,65.8 91.1,65.8 96.2,65.8 101.2,65.8 106.2,65.8 111.2,65.8 116.2,65.8 121.3,65.8 126.3,65.8 131.3,65.8 136.3,65.8 141.4,65.8 146.4,65.8 151.4,65.8 156.4,65.6 161.4,65.3 166.5,65.3 171.5,65.2 176.5,64.9 181.5,64.7 186.5,64.6 191.6,64.5 196.6,64.4 201.6,64.2 206.6,64.0 211.6,63.6 216.7,63.4 221.7,63.3 226.7,63.2 231.7,62.9 236.8,62.7 241.8,62.6 246.8,62.4 251.8,62.4 256.8,62.0 261.9,61.9 266.9,62.0 271.9,61.8 276.9,61.7 281.9,61.5 287.0,61.4 292.0,61.2 297.0,61.2 302.0,61.1 307.0,61.0 312.1,60.8 317.1,60.7 322.1,60.8 327.1,60.8 332.1,60.8 337.2,60.9 342.2,61.1 347.2,61.2 352.2,61.3 357.2,61.6 362.3,61.8 367.3,62.0 372.3,62.3 377.3,62.6 382.4,63.0 387.4,63.4 392.4,64.0 397.4,64.4 402.4,64.8 407.5,65.1 412.5,65.6 417.5,65.8 422.5,65.8 427.5,65.8 432.6,65.8 437.6,65.8 442.6,65.8 447.6,65.8 452.6,65.8 457.7,65.8 462.7,65.8 467.7,65.6 472.7,65.3 477.8,65.0 482.8,64.7 487.8,64.3 492.8,64.2 497.8,64.1 502.9,64.0 507.9,63.9 512.9,63.9 517.9,63.6 522.9,64.4 528.0,64.5 533.0,62.5 538.0,63.0 538.0,65.8" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,69.8 61.0,69.7 66.0,69.6 71.1,69.2 76.1,69.0 81.1,68.8 86.1,68.5 91.1,68.5 96.2,68.3 101.2,67.8 106.2,67.6 111.2,67.7 116.2,67.4 121.3,67.0 126.3,67.3 131.3,66.9 136.3,66.6 141.4,66.4 146.4,66.2 151.4,65.9 156.4,65.6 161.4,65.3 166.5,65.3 171.5,65.2 176.5,64.9 181.5,64.7 186.5,64.6 191.6,64.5 196.6,64.4 201.6,64.2 206.6,64.0 211.6,63.6 216.7,63.4 221.7,63.3 226.7,63.2 231.7,62.9 236.8,62.7 241.8,62.6 246.8,62.4 251.8,62.4 256.8,62.0 261.9,61.9 266.9,62.0 271.9,61.8 276.9,61.7 281.9,61.5 287.0,61.4 292.0,61.2 297.0,61.2 302.0,61.1 307.0,61.0 312.1,60.8 317.1,60.7 322.1,60.8 327.1,60.8 332.1,60.8 337.2,60.9 342.2,61.1 347.2,61.2 352.2,61.3 357.2,61.6 362.3,61.8 367.3,62.0 372.3,62.3 377.3,62.6 382.4,63.0 387.4,63.4 392.4,64.0 397.4,64.4 402.4,64.8 407.5,65.1 412.5,65.6 417.5,65.8 422.5,66.0 427.5,66.2 432.6,66.4 437.6,66.5 442.6,66.5 447.6,66.4 452.6,66.2 457.7,66.1 462.7,65.9 467.7,65.6 472.7,65.3 477.8,65.0 482.8,64.7 487.8,64.3 492.8,64.2 497.8,64.1 502.9,64.0 507.9,63.9 512.9,63.9 517.9,63.6 522.9,64.4 528.0,64.5 533.0,62.5 538.0,63.0" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="69.0" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">16</text>
+<line x1="56" y1="129.4" x2="538" y2="129.4" stroke="#C96F1A" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="532" y="124.4" font-size="8.8" fill="#A4520B" font-weight="700" text-anchor="end">≥12 m 低頻雜訊增強（SNR &lt; 12 dB）</text>
+<line x1="117.9" y1="320.2" x2="390.7" y2="189.8" stroke="#B94A2F" stroke-width="2.2"/>
+<line x1="301.9" y1="248.6" x2="367.2" y2="121.5" stroke="#1D5F8A" stroke-width="2.2" stroke-dasharray="5 3"/>
+<circle cx="179.0" cy="288.4" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="261.9" cy="256.6" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="312.1" cy="224.8" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<rect x="331.3" y="189.6" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="341.3" y="157.8" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+</g>
+<text x="50" y="323.4" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">0</text>
+<text x="50" y="291.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">2</text>
+<text x="50" y="259.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">4</text>
+<text x="50" y="228.0" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">6</text>
+<text x="50" y="196.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">8</text>
+<text x="50" y="164.4" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">10</text>
+<text x="50" y="132.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">12</text>
+<text x="50" y="100.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">14</text>
+<text x="50" y="69.0" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">16</text>
+<rect x="390" y="300" width="142" height="38" rx="4" fill="#FFF" fill-opacity="0.92" stroke="#D5CFC3" stroke-width="0.8"/>
+<circle cx="402" cy="312" r="3.5" fill="#B94A2F"/><line x1="396" y1="312" x2="408" y2="312" stroke="#B94A2F" stroke-width="1.8"/>
+<text x="414" y="315.5" font-size="9.2" fill="#2B3A42">直達波 V₁</text>
+<rect x="398.5" y="323" width="6.5" height="6.5" fill="#1D5F8A"/>
+<text x="414" y="330" font-size="9.2" fill="#2B3A42">臨界折射波 V₂</text>
+</svg></div>
+              <div class="chart-box" style="margin-top:0;"><svg viewBox="0 0 560 390" class="chart-svg" role="img" aria-label="Shot 106（炸點 20 m）雙向對稱展開｜基線最清晰">
+<text x="56" y="20" font-size="12.5" font-weight="700" fill="#15252E">Shot 106（炸點 20 m）雙向對稱展開｜基線最清晰</text>
+<text x="56" y="34" font-size="9.8" fill="#5A6670">北側 (2 pt)：V₁ = 296、V₂ = 879 m/s｜南側 (3 pt)：V₁ = 308、V₂ = 777 m/s</text>
+<rect x="56" y="42" width="482" height="302" fill="#FCFBFA" stroke="#D5CFC3" stroke-width="1"/>
+<line x1="56.0" y1="42" x2="56.0" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="56.0" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">0</text>
+<line x1="106.2" y1="42" x2="106.2" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="106.2" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">5</text>
+<line x1="156.4" y1="42" x2="156.4" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="156.4" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">10</text>
+<line x1="206.6" y1="42" x2="206.6" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="206.6" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">15</text>
+<line x1="256.8" y1="42" x2="256.8" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="256.8" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">20</text>
+<line x1="307.0" y1="42" x2="307.0" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="307.0" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">25</text>
+<line x1="357.2" y1="42" x2="357.2" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="357.2" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">30</text>
+<line x1="407.5" y1="42" x2="407.5" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="407.5" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">35</text>
+<line x1="457.7" y1="42" x2="457.7" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="457.7" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">40</text>
+<line x1="507.9" y1="42" x2="507.9" y2="344" stroke="#E7E3D8" stroke-width="1"/>
+<text x="507.9" y="359" font-size="9.5" fill="#4A5560" text-anchor="middle" font-family="monospace">45</text>
+<text x="297.0" y="380" font-size="10.5" fill="#2B3A42" text-anchor="middle">時間 Time (ms)</text>
+<text x="15" y="193.0" font-size="10.5" fill="#2B3A42" text-anchor="middle" transform="rotate(-90 15 193.0)">測站位置 Station x (m)</text>
+<defs><clipPath id="clip_20"><rect x="56" y="42" width="482" height="302"/></clipPath></defs>
+<g clip-path="url(#clip_20)">
+<line x1="56" y1="193.0" x2="538" y2="193.0" stroke="#2C6E58" stroke-width="1.3" stroke-opacity="0.65"/>
+<line x1="56" y1="329.4" x2="538" y2="329.4" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,329.4 56.0,328.2 61.0,328.1 66.0,328.1 71.1,328.0 76.1,328.0 81.1,328.0 86.1,328.0 91.1,327.9 96.2,327.8 101.2,327.8 106.2,327.8 111.2,327.7 116.2,327.7 121.3,327.8 126.3,327.8 131.3,327.8 136.3,327.9 141.4,327.9 146.4,327.9 151.4,327.9 156.4,328.0 161.4,328.0 166.5,327.9 171.5,327.9 176.5,328.0 181.5,328.0 186.5,328.1 191.6,328.1 196.6,328.2 201.6,328.3 206.6,328.3 211.6,328.4 216.7,328.4 221.7,328.5 226.7,328.6 231.7,328.7 236.8,328.8 241.8,328.9 246.8,329.1 251.8,329.2 256.8,329.2 261.9,329.2 266.9,329.3 271.9,329.4 276.9,329.3 281.9,329.3 287.0,329.4 292.0,329.4 297.0,329.4 302.0,329.4 307.0,329.4 312.1,329.4 317.1,329.4 322.1,329.4 327.1,329.4 332.1,329.4 337.2,329.4 342.2,329.4 347.2,329.4 352.2,329.4 357.2,329.4 362.3,329.4 367.3,329.4 372.3,329.4 377.3,329.4 382.4,329.4 387.4,329.4 392.4,329.4 397.4,329.4 402.4,329.4 407.5,329.4 412.5,329.4 417.5,329.4 422.5,329.4 427.5,329.4 432.6,329.4 437.6,329.4 442.6,329.4 447.6,329.4 452.6,329.4 457.7,329.2 462.7,328.8 467.7,328.6 472.7,328.7 477.8,328.0 482.8,328.3 487.8,328.0 492.8,328.1 497.8,327.7 502.9,327.7 507.9,327.6 512.9,327.0 517.9,326.3 522.9,325.5 528.0,325.4 533.0,324.6 538.0,323.9 538.0,329.4" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,328.2 61.0,328.1 66.0,328.1 71.1,328.0 76.1,328.0 81.1,328.0 86.1,328.0 91.1,327.9 96.2,327.8 101.2,327.8 106.2,327.8 111.2,327.7 116.2,327.7 121.3,327.8 126.3,327.8 131.3,327.8 136.3,327.9 141.4,327.9 146.4,327.9 151.4,327.9 156.4,328.0 161.4,328.0 166.5,327.9 171.5,327.9 176.5,328.0 181.5,328.0 186.5,328.1 191.6,328.1 196.6,328.2 201.6,328.3 206.6,328.3 211.6,328.4 216.7,328.4 221.7,328.5 226.7,328.6 231.7,328.7 236.8,328.8 241.8,328.9 246.8,329.1 251.8,329.2 256.8,329.2 261.9,329.2 266.9,329.3 271.9,329.4 276.9,329.3 281.9,329.3 287.0,329.4 292.0,329.5 297.0,329.5 302.0,329.6 307.0,329.7 312.1,329.7 317.1,329.7 322.1,329.8 327.1,329.8 332.1,329.8 337.2,329.9 342.2,329.9 347.2,330.0 352.2,330.2 357.2,330.4 362.3,330.6 367.3,330.9 372.3,331.3 377.3,331.7 382.4,332.1 387.4,332.5 392.4,332.8 397.4,333.1 402.4,333.4 407.5,333.5 412.5,333.5 417.5,333.4 422.5,333.1 427.5,332.7 432.6,332.2 437.6,331.6 442.6,331.0 447.6,330.4 452.6,329.7 457.7,329.2 462.7,328.8 467.7,328.6 472.7,328.7 477.8,328.0 482.8,328.3 487.8,328.0 492.8,328.1 497.8,327.7 502.9,327.7 507.9,327.6 512.9,327.0 517.9,326.3 522.9,325.5 528.0,325.4 533.0,324.6 538.0,323.9" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="332.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">6</text>
+<line x1="56" y1="309.9" x2="538" y2="309.9" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,309.9 56.0,309.9 61.0,309.9 66.0,309.9 71.1,309.9 76.1,309.9 81.1,309.9 86.1,309.9 91.1,309.9 96.2,309.9 101.2,309.9 106.2,309.9 111.2,309.9 116.2,309.9 121.3,309.9 126.3,309.9 131.3,309.9 136.3,309.9 141.4,309.9 146.4,309.9 151.4,309.9 156.4,309.9 161.4,309.9 166.5,309.9 171.5,309.9 176.5,309.9 181.5,309.9 186.5,309.9 191.6,309.9 196.6,309.9 201.6,309.9 206.6,309.8 211.6,309.8 216.7,309.7 221.7,309.7 226.7,309.7 231.7,309.7 236.8,309.7 241.8,309.7 246.8,309.7 251.8,309.7 256.8,309.6 261.9,309.6 266.9,309.6 271.9,309.6 276.9,309.6 281.9,309.6 287.0,309.6 292.0,309.7 297.0,309.7 302.0,309.7 307.0,309.7 312.1,309.7 317.1,309.7 322.1,309.6 327.1,309.6 332.1,309.6 337.2,309.7 342.2,309.7 347.2,309.8 352.2,309.9 357.2,309.9 362.3,309.9 367.3,309.9 372.3,309.9 377.3,309.9 382.4,309.9 387.4,309.9 392.4,309.9 397.4,309.9 402.4,309.9 407.5,309.9 412.5,309.9 417.5,309.9 422.5,309.9 427.5,309.9 432.6,309.9 437.6,309.9 442.6,309.9 447.6,309.7 452.6,309.8 457.7,309.9 462.7,309.3 467.7,308.8 472.7,308.6 477.8,308.1 482.8,307.5 487.8,306.8 492.8,306.4 497.8,306.1 502.9,305.7 507.9,305.7 512.9,306.0 517.9,306.4 522.9,306.8 528.0,307.2 533.0,308.1 538.0,308.8 538.0,309.9" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,310.3 61.0,310.0 66.0,309.9 71.1,310.0 76.1,310.1 81.1,310.1 86.1,310.2 91.1,310.2 96.2,310.2 101.2,310.1 106.2,310.1 111.2,310.1 116.2,310.1 121.3,310.1 126.3,310.1 131.3,310.1 136.3,310.0 141.4,310.0 146.4,310.0 151.4,310.0 156.4,310.0 161.4,310.0 166.5,309.9 171.5,309.9 176.5,309.9 181.5,309.9 186.5,309.9 191.6,309.9 196.6,309.9 201.6,309.9 206.6,309.8 211.6,309.8 216.7,309.7 221.7,309.7 226.7,309.7 231.7,309.7 236.8,309.7 241.8,309.7 246.8,309.7 251.8,309.7 256.8,309.6 261.9,309.6 266.9,309.6 271.9,309.6 276.9,309.6 281.9,309.6 287.0,309.6 292.0,309.7 297.0,309.7 302.0,309.7 307.0,309.7 312.1,309.7 317.1,309.7 322.1,309.6 327.1,309.6 332.1,309.6 337.2,309.7 342.2,309.7 347.2,309.8 352.2,310.0 357.2,310.2 362.3,310.4 367.3,310.6 372.3,310.8 377.3,311.0 382.4,311.2 387.4,311.3 392.4,311.3 397.4,311.3 402.4,311.2 407.5,311.1 412.5,311.1 417.5,311.1 422.5,310.7 427.5,310.3 432.6,310.4 437.6,310.4 442.6,310.0 447.6,309.7 452.6,309.8 457.7,309.9 462.7,309.3 467.7,308.8 472.7,308.6 477.8,308.1 482.8,307.5 487.8,306.8 492.8,306.4 497.8,306.1 502.9,305.7 507.9,305.7 512.9,306.0 517.9,306.4 522.9,306.8 528.0,307.2 533.0,308.1 538.0,308.8" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="313.1" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">8</text>
+<line x1="56" y1="290.4" x2="538" y2="290.4" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,290.4 56.0,290.4 61.0,290.4 66.0,290.4 71.1,290.4 76.1,290.4 81.1,290.4 86.1,290.4 91.1,290.4 96.2,290.4 101.2,290.4 106.2,290.4 111.2,290.4 116.2,290.4 121.3,290.4 126.3,290.4 131.3,290.4 136.3,290.4 141.4,290.4 146.4,290.4 151.4,290.4 156.4,290.4 161.4,290.4 166.5,290.4 171.5,290.4 176.5,290.4 181.5,290.4 186.5,290.4 191.6,290.4 196.6,290.4 201.6,290.4 206.6,290.4 211.6,290.4 216.7,290.4 221.7,290.4 226.7,290.4 231.7,290.4 236.8,290.4 241.8,290.4 246.8,290.4 251.8,290.4 256.8,290.4 261.9,290.4 266.9,290.4 271.9,290.4 276.9,290.4 281.9,290.4 287.0,290.4 292.0,290.4 297.0,290.4 302.0,290.4 307.0,290.4 312.1,290.4 317.1,290.4 322.1,290.4 327.1,290.4 332.1,290.4 337.2,290.4 342.2,290.4 347.2,290.4 352.2,290.4 357.2,290.4 362.3,290.4 367.3,290.4 372.3,290.4 377.3,290.4 382.4,290.4 387.4,290.4 392.4,290.4 397.4,290.4 402.4,290.4 407.5,290.4 412.5,290.4 417.5,290.4 422.5,290.4 427.5,290.1 432.6,289.7 437.6,289.2 442.6,288.7 447.6,288.3 452.6,287.9 457.7,287.6 462.7,287.3 467.7,287.2 472.7,287.1 477.8,287.2 482.8,287.4 487.8,287.6 492.8,287.9 497.8,288.3 502.9,288.7 507.9,289.0 512.9,289.3 517.9,289.5 522.9,289.7 528.0,289.7 533.0,289.7 538.0,289.8 538.0,290.4" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,290.7 61.0,290.5 66.0,290.4 71.1,290.5 76.1,290.5 81.1,290.5 86.1,290.6 91.1,290.6 96.2,290.6 101.2,290.6 106.2,290.7 111.2,290.7 116.2,290.7 121.3,290.6 126.3,290.6 131.3,290.6 136.3,290.6 141.4,290.6 146.4,290.6 151.4,290.6 156.4,290.6 161.4,290.6 166.5,290.6 171.5,290.6 176.5,290.5 181.5,290.5 186.5,290.5 191.6,290.5 196.6,290.5 201.6,290.5 206.6,290.5 211.6,290.5 216.7,290.5 221.7,290.5 226.7,290.5 231.7,290.5 236.8,290.5 241.8,290.5 246.8,290.4 251.8,290.4 256.8,290.4 261.9,290.4 266.9,290.4 271.9,290.4 276.9,290.4 281.9,290.4 287.0,290.4 292.0,290.4 297.0,290.4 302.0,290.4 307.0,290.4 312.1,290.4 317.1,290.4 322.1,290.4 327.1,290.4 332.1,290.5 337.2,290.6 342.2,290.7 347.2,290.8 352.2,291.0 357.2,291.1 362.3,291.4 367.3,291.5 372.3,291.5 377.3,291.7 382.4,291.8 387.4,291.9 392.4,291.8 397.4,291.7 402.4,291.6 407.5,291.5 412.5,291.2 417.5,290.9 422.5,290.5 427.5,290.1 432.6,289.7 437.6,289.2 442.6,288.7 447.6,288.3 452.6,287.9 457.7,287.6 462.7,287.3 467.7,287.2 472.7,287.1 477.8,287.2 482.8,287.4 487.8,287.6 492.8,287.9 497.8,288.3 502.9,288.7 507.9,289.0 512.9,289.3 517.9,289.5 522.9,289.7 528.0,289.7 533.0,289.7 538.0,289.8" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="293.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">10</text>
+<line x1="56" y1="270.9" x2="538" y2="270.9" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,270.9 56.0,270.9 61.0,270.9 66.0,270.9 71.1,270.9 76.1,270.9 81.1,270.9 86.1,270.9 91.1,270.9 96.2,270.9 101.2,270.9 106.2,270.9 111.2,270.9 116.2,270.9 121.3,270.9 126.3,270.9 131.3,270.9 136.3,270.9 141.4,270.9 146.4,270.9 151.4,270.9 156.4,270.9 161.4,270.9 166.5,270.9 171.5,270.9 176.5,270.9 181.5,270.9 186.5,270.9 191.6,270.9 196.6,270.9 201.6,270.9 206.6,270.9 211.6,270.9 216.7,270.9 221.7,270.9 226.7,270.9 231.7,270.9 236.8,270.9 241.8,270.9 246.8,270.9 251.8,270.9 256.8,270.9 261.9,270.9 266.9,270.9 271.9,270.9 276.9,270.9 281.9,270.9 287.0,270.9 292.0,270.9 297.0,270.9 302.0,270.9 307.0,270.9 312.1,270.9 317.1,270.9 322.1,270.9 327.1,270.9 332.1,270.9 337.2,270.9 342.2,270.9 347.2,270.9 352.2,270.9 357.2,270.9 362.3,270.9 367.3,270.9 372.3,270.9 377.3,270.9 382.4,270.9 387.4,270.9 392.4,270.9 397.4,270.7 402.4,270.0 407.5,269.4 412.5,268.9 417.5,268.4 422.5,268.1 427.5,267.8 432.6,267.7 437.6,267.7 442.6,267.7 447.6,267.9 452.6,268.0 457.7,268.2 462.7,268.4 467.7,268.6 472.7,268.8 477.8,269.0 482.8,269.2 487.8,269.5 492.8,269.7 497.8,270.0 502.9,270.3 507.9,270.7 512.9,270.9 517.9,270.9 522.9,270.9 528.0,270.9 533.0,270.9 538.0,270.9 538.0,270.9" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,271.0 61.0,271.0 66.0,270.9 71.1,271.0 76.1,271.0 81.1,271.0 86.1,271.0 91.1,271.0 96.2,271.0 101.2,271.0 106.2,271.0 111.2,271.0 116.2,271.0 121.3,271.0 126.3,271.0 131.3,271.0 136.3,271.0 141.4,271.0 146.4,271.0 151.4,271.0 156.4,271.0 161.4,271.0 166.5,271.0 171.5,271.0 176.5,271.0 181.5,271.0 186.5,271.0 191.6,271.0 196.6,271.0 201.6,271.0 206.6,271.0 211.6,271.0 216.7,271.0 221.7,271.0 226.7,271.0 231.7,271.0 236.8,271.0 241.8,271.0 246.8,271.0 251.8,271.0 256.8,271.0 261.9,271.0 266.9,271.0 271.9,271.0 276.9,270.9 281.9,270.9 287.0,270.9 292.0,270.9 297.0,271.0 302.0,271.0 307.0,271.0 312.1,271.1 317.1,271.1 322.1,271.1 327.1,271.3 332.1,271.5 337.2,271.7 342.2,272.0 347.2,272.3 352.2,272.6 357.2,272.9 362.3,273.1 367.3,273.2 372.3,273.2 377.3,272.9 382.4,272.5 387.4,272.0 392.4,271.4 397.4,270.7 402.4,270.0 407.5,269.4 412.5,268.9 417.5,268.4 422.5,268.1 427.5,267.8 432.6,267.7 437.6,267.7 442.6,267.7 447.6,267.9 452.6,268.0 457.7,268.2 462.7,268.4 467.7,268.6 472.7,268.8 477.8,269.0 482.8,269.2 487.8,269.5 492.8,269.7 497.8,270.0 502.9,270.3 507.9,270.7 512.9,271.0 517.9,271.4 522.9,271.7 528.0,272.1 533.0,272.5 538.0,272.8" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="274.1" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">12</text>
+<line x1="56" y1="251.5" x2="538" y2="251.5" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,251.5 56.0,251.4 61.0,251.4 66.0,251.4 71.1,251.4 76.1,251.4 81.1,251.4 86.1,251.4 91.1,251.4 96.2,251.4 101.2,251.4 106.2,251.4 111.2,251.4 116.2,251.4 121.3,251.4 126.3,251.4 131.3,251.4 136.3,251.4 141.4,251.4 146.4,251.4 151.4,251.4 156.4,251.3 161.4,251.3 166.5,251.3 171.5,251.3 176.5,251.4 181.5,251.4 186.5,251.4 191.6,251.4 196.6,251.4 201.6,251.4 206.6,251.4 211.6,251.4 216.7,251.4 221.7,251.4 226.7,251.4 231.7,251.4 236.8,251.5 241.8,251.3 246.8,251.5 251.8,251.3 256.8,251.5 261.9,251.4 266.9,251.5 271.9,251.5 276.9,251.5 281.9,251.5 287.0,251.5 292.0,251.5 297.0,251.5 302.0,251.5 307.0,251.5 312.1,251.5 317.1,251.5 322.1,251.5 327.1,251.5 332.1,251.5 337.2,251.5 342.2,251.5 347.2,251.5 352.2,251.2 357.2,249.4 362.3,247.7 367.3,246.2 372.3,245.0 377.3,244.4 382.4,244.4 387.4,244.4 392.4,244.8 397.4,245.7 402.4,246.6 407.5,247.6 412.5,248.5 417.5,249.3 422.5,250.1 427.5,250.6 432.6,251.1 437.6,251.5 442.6,251.5 447.6,251.5 452.6,251.5 457.7,251.5 462.7,251.5 467.7,251.5 472.7,251.5 477.8,251.5 482.8,251.5 487.8,251.5 492.8,251.5 497.8,251.5 502.9,251.5 507.9,251.5 512.9,251.5 517.9,251.5 522.9,251.5 528.0,251.5 533.0,251.5 538.0,250.7 538.0,251.5" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,251.4 61.0,251.4 66.0,251.4 71.1,251.4 76.1,251.4 81.1,251.4 86.1,251.4 91.1,251.4 96.2,251.4 101.2,251.4 106.2,251.4 111.2,251.4 116.2,251.4 121.3,251.4 126.3,251.4 131.3,251.4 136.3,251.4 141.4,251.4 146.4,251.4 151.4,251.4 156.4,251.3 161.4,251.3 166.5,251.3 171.5,251.3 176.5,251.4 181.5,251.4 186.5,251.4 191.6,251.4 196.6,251.4 201.6,251.4 206.6,251.4 211.6,251.4 216.7,251.4 221.7,251.4 226.7,251.4 231.7,251.4 236.8,251.5 241.8,251.3 246.8,251.6 251.8,251.3 256.8,251.5 261.9,251.4 266.9,251.5 271.9,251.5 276.9,251.5 281.9,251.5 287.0,251.7 292.0,252.0 297.0,252.4 302.0,253.0 307.0,253.6 312.1,254.4 317.1,255.2 322.1,255.8 327.1,256.1 332.1,255.9 337.2,255.3 342.2,254.3 347.2,252.9 352.2,251.2 357.2,249.4 362.3,247.7 367.3,246.2 372.3,245.0 377.3,244.4 382.4,244.4 387.4,244.4 392.4,244.8 397.4,245.7 402.4,246.6 407.5,247.6 412.5,248.5 417.5,249.3 422.5,250.1 427.5,250.6 432.6,251.1 437.6,251.5 442.6,251.8 447.6,252.2 452.6,252.5 457.7,252.7 462.7,253.0 467.7,253.3 472.7,253.5 477.8,253.7 482.8,253.9 487.8,254.1 492.8,254.2 497.8,254.3 502.9,254.3 507.9,254.1 512.9,253.9 517.9,253.5 522.9,253.0 528.0,252.3 533.0,251.5 538.0,250.7" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="254.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">14</text>
+<line x1="56" y1="232.0" x2="538" y2="232.0" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,232.0 56.0,231.9 61.0,231.9 66.0,232.0 71.1,231.9 76.1,231.9 81.1,231.9 86.1,231.9 91.1,231.9 96.2,231.9 101.2,231.9 106.2,231.9 111.2,231.9 116.2,231.9 121.3,231.9 126.3,231.9 131.3,231.9 136.3,231.9 141.4,231.9 146.4,231.9 151.4,231.9 156.4,231.9 161.4,231.9 166.5,231.9 171.5,231.9 176.5,231.9 181.5,231.8 186.5,231.8 191.6,231.8 196.6,231.7 201.6,231.8 206.6,231.7 211.6,231.7 216.7,231.9 221.7,231.9 226.7,232.0 231.7,232.0 236.8,232.0 241.8,232.0 246.8,232.0 251.8,232.0 256.8,232.0 261.9,232.0 266.9,232.0 271.9,232.0 276.9,232.0 281.9,232.0 287.0,232.0 292.0,232.0 297.0,231.8 302.0,231.3 307.0,230.8 312.1,230.3 317.1,229.8 322.1,229.3 327.1,228.9 332.1,228.6 337.2,228.3 342.2,228.2 347.2,228.2 352.2,228.3 357.2,228.7 362.3,229.1 367.3,229.8 372.3,230.5 377.3,231.3 382.4,232.0 387.4,232.0 392.4,232.0 397.4,232.0 402.4,232.0 407.5,232.0 412.5,232.0 417.5,232.0 422.5,232.0 427.5,232.0 432.6,232.0 437.6,231.6 442.6,230.9 447.6,230.2 452.6,229.6 457.7,229.3 462.7,229.0 467.7,228.9 472.7,229.1 477.8,229.3 482.8,230.0 487.8,230.7 492.8,231.5 497.8,232.0 502.9,232.0 507.9,232.0 512.9,232.0 517.9,232.0 522.9,232.0 528.0,232.0 533.0,232.0 538.0,232.0 538.0,232.0" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,231.9 61.0,231.9 66.0,232.0 71.1,231.9 76.1,231.9 81.1,231.9 86.1,231.9 91.1,231.9 96.2,231.9 101.2,231.9 106.2,231.9 111.2,231.9 116.2,231.9 121.3,231.9 126.3,231.9 131.3,231.9 136.3,231.9 141.4,231.9 146.4,231.9 151.4,231.9 156.4,231.9 161.4,231.9 166.5,231.9 171.5,231.9 176.5,231.9 181.5,231.8 186.5,231.8 191.6,231.8 196.6,231.7 201.6,231.8 206.6,231.7 211.6,231.7 216.7,231.9 221.7,231.9 226.7,232.1 231.7,232.2 236.8,232.5 241.8,232.8 246.8,233.0 251.8,233.2 256.8,233.4 261.9,233.4 266.9,233.4 271.9,233.3 276.9,233.2 281.9,233.0 287.0,232.7 292.0,232.3 297.0,231.8 302.0,231.3 307.0,230.8 312.1,230.3 317.1,229.8 322.1,229.3 327.1,228.9 332.1,228.6 337.2,228.3 342.2,228.2 347.2,228.2 352.2,228.3 357.2,228.7 362.3,229.1 367.3,229.8 372.3,230.5 377.3,231.3 382.4,232.1 387.4,232.8 392.4,233.5 397.4,234.1 402.4,234.3 407.5,234.6 412.5,234.5 417.5,234.2 422.5,233.8 427.5,233.1 432.6,232.4 437.6,231.6 442.6,230.9 447.6,230.2 452.6,229.6 457.7,229.3 462.7,229.0 467.7,228.9 472.7,229.1 477.8,229.3 482.8,230.0 487.8,230.7 492.8,231.5 497.8,232.5 502.9,233.6 507.9,234.7 512.9,235.7 517.9,236.6 522.9,237.5 528.0,238.1 533.0,238.5 538.0,238.9" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="235.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">16</text>
+<line x1="56" y1="212.5" x2="538" y2="212.5" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,212.5 56.0,212.5 61.0,212.5 66.0,212.5 71.1,212.5 76.1,212.5 81.1,212.5 86.1,212.5 91.1,212.5 96.2,212.5 101.2,212.5 106.2,212.5 111.2,212.5 116.2,212.5 121.3,212.5 126.3,212.5 131.3,212.5 136.3,212.5 141.4,212.5 146.4,212.4 151.4,212.5 156.4,212.5 161.4,212.5 166.5,212.5 171.5,212.5 176.5,212.5 181.5,212.5 186.5,212.5 191.6,212.5 196.6,212.5 201.6,211.1 206.6,208.3 211.6,205.7 216.7,205.5 221.7,205.5 226.7,205.5 231.7,205.5 236.8,205.5 241.8,205.7 246.8,205.5 251.8,205.5 256.8,205.5 261.9,205.5 266.9,205.5 271.9,205.5 276.9,205.5 281.9,206.9 287.0,209.7 292.0,212.5 297.0,212.5 302.0,212.5 307.0,212.5 312.1,212.5 317.1,212.5 322.1,212.5 327.1,212.5 332.1,212.5 337.2,212.5 342.2,212.5 347.2,212.5 352.2,212.5 357.2,212.5 362.3,212.5 367.3,212.5 372.3,212.5 377.3,212.5 382.4,212.5 387.4,212.5 392.4,212.5 397.4,212.5 402.4,211.6 407.5,210.5 412.5,209.8 417.5,209.4 422.5,209.0 427.5,208.8 432.6,208.7 437.6,208.3 442.6,207.7 447.6,206.9 452.6,206.3 457.7,205.8 462.7,205.6 467.7,205.5 472.7,205.5 477.8,205.5 482.8,205.5 487.8,205.5 492.8,205.5 497.8,205.5 502.9,205.5 507.9,205.5 512.9,205.5 517.9,205.5 522.9,205.5 528.0,205.5 533.0,205.8 538.0,207.3 538.0,212.5" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,212.5 61.0,212.5 66.0,212.5 71.1,212.5 76.1,212.5 81.1,212.5 86.1,212.5 91.1,212.5 96.2,212.5 101.2,212.5 106.2,212.5 111.2,212.5 116.2,212.5 121.3,212.6 126.3,212.6 131.3,212.6 136.3,212.5 141.4,212.6 146.4,212.4 151.4,212.7 156.4,213.0 161.4,213.7 166.5,214.8 171.5,216.0 176.5,217.0 181.5,217.5 186.5,217.2 191.6,215.8 196.6,213.6 201.6,211.1 206.6,208.3 211.6,205.7 216.7,205.5 221.7,205.5 226.7,205.5 231.7,205.5 236.8,205.5 241.8,205.7 246.8,205.5 251.8,205.5 256.8,205.5 261.9,205.5 266.9,205.5 271.9,205.5 276.9,205.5 281.9,206.9 287.0,209.7 292.0,212.9 297.0,216.0 302.0,218.8 307.0,219.5 312.1,219.5 317.1,219.5 322.1,219.5 327.1,219.5 332.1,219.5 337.2,219.5 342.2,219.5 347.2,219.5 352.2,219.5 357.2,219.5 362.3,219.5 367.3,219.5 372.3,219.5 377.3,219.5 382.4,219.5 387.4,219.2 392.4,216.1 397.4,213.6 402.4,211.6 407.5,210.5 412.5,209.8 417.5,209.4 422.5,209.0 427.5,208.8 432.6,208.7 437.6,208.3 442.6,207.7 447.6,206.9 452.6,206.3 457.7,205.8 462.7,205.6 467.7,205.5 472.7,205.5 477.8,205.5 482.8,205.5 487.8,205.5 492.8,205.5 497.8,205.5 502.9,205.5 507.9,205.5 512.9,205.5 517.9,205.5 522.9,205.5 528.0,205.5 533.0,205.8 538.0,207.3" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="215.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">18</text>
+<line x1="56" y1="193.0" x2="538" y2="193.0" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,193.0 56.0,193.0 61.0,193.0 66.0,190.9 71.1,193.0 76.1,193.0 81.1,193.0 86.1,193.0 91.1,190.1 96.2,189.2 101.2,188.2 106.2,186.7 111.2,186.0 116.2,186.0 121.3,186.0 126.3,189.2 131.3,192.0 136.3,191.7 141.4,193.0 146.4,193.0 151.4,193.0 156.4,193.0 161.4,193.0 166.5,193.0 171.5,193.0 176.5,193.0 181.5,193.0 186.5,193.0 191.6,193.0 196.6,193.0 201.6,193.0 206.6,193.0 211.6,193.0 216.7,189.9 221.7,186.0 226.7,186.0 231.7,186.0 236.8,186.0 241.8,186.0 246.8,186.0 251.8,186.0 256.8,186.0 261.9,186.0 266.9,186.0 271.9,186.0 276.9,186.0 281.9,186.0 287.0,186.0 292.0,186.0 297.0,186.0 302.0,186.0 307.0,186.0 312.1,186.0 317.1,186.0 322.1,186.6 327.1,186.8 332.1,187.3 337.2,193.0 342.2,193.0 347.2,193.0 352.2,193.0 357.2,193.0 362.3,193.0 367.3,193.0 372.3,193.0 377.3,193.0 382.4,193.0 387.4,193.0 392.4,193.0 397.4,193.0 402.4,193.0 407.5,193.0 412.5,193.0 417.5,193.0 422.5,193.0 427.5,193.0 432.6,193.0 437.6,193.0 442.6,193.0 447.6,193.0 452.6,193.0 457.7,193.0 462.7,193.0 467.7,193.0 472.7,193.0 477.8,193.0 482.8,193.0 487.8,193.0 492.8,193.0 497.8,193.0 502.9,193.0 507.9,193.0 512.9,193.0 517.9,193.0 522.9,193.0 528.0,193.0 533.0,193.0 538.0,193.0 538.0,193.0" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,193.0 61.0,193.0 66.0,190.9 71.1,200.0 76.1,200.0 81.1,200.0 86.1,196.7 91.1,190.1 96.2,189.2 101.2,188.2 106.2,186.7 111.2,186.0 116.2,186.0 121.3,186.0 126.3,189.2 131.3,192.0 136.3,191.7 141.4,194.3 146.4,196.6 151.4,199.5 156.4,200.0 161.4,200.0 166.5,200.0 171.5,200.0 176.5,200.0 181.5,200.0 186.5,200.0 191.6,200.0 196.6,200.0 201.6,200.0 206.6,196.3 211.6,195.9 216.7,189.9 221.7,186.0 226.7,186.0 231.7,186.0 236.8,186.0 241.8,186.0 246.8,186.0 251.8,186.0 256.8,186.0 261.9,186.0 266.9,186.0 271.9,186.0 276.9,186.0 281.9,186.0 287.0,186.0 292.0,186.0 297.0,186.0 302.0,186.0 307.0,186.0 312.1,186.0 317.1,186.0 322.1,186.6 327.1,186.8 332.1,187.3 337.2,193.8 342.2,193.4 347.2,194.2 352.2,197.1 357.2,196.9 362.3,198.2 367.3,199.7 372.3,200.0 377.3,200.0 382.4,200.0 387.4,200.0 392.4,200.0 397.4,200.0 402.4,200.0 407.5,200.0 412.5,200.0 417.5,200.0 422.5,200.0 427.5,200.0 432.6,200.0 437.6,200.0 442.6,200.0 447.6,200.0 452.6,200.0 457.7,200.0 462.7,200.0 467.7,200.0 472.7,200.0 477.8,200.0 482.8,200.0 487.8,200.0 492.8,200.0 497.8,200.0 502.9,200.0 507.9,200.0 512.9,200.0 517.9,200.0 522.9,200.0 528.0,200.0 533.0,200.0 538.0,200.0" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="196.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">20</text>
+<line x1="56" y1="173.5" x2="538" y2="173.5" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,173.5 56.0,173.5 61.0,173.5 66.0,173.5 71.1,173.5 76.1,173.5 81.1,173.5 86.1,173.5 91.1,173.5 96.2,173.5 101.2,173.5 106.2,173.5 111.2,173.5 116.2,173.5 121.3,173.5 126.3,173.5 131.3,173.5 136.3,173.5 141.4,173.5 146.4,173.5 151.4,173.5 156.4,173.5 161.4,173.5 166.5,173.5 171.5,173.5 176.5,173.5 181.5,173.5 186.5,173.5 191.6,171.4 196.6,166.8 201.6,166.5 206.6,166.5 211.6,166.5 216.7,166.5 221.7,166.5 226.7,166.5 231.7,166.5 236.8,166.5 241.8,167.0 246.8,172.8 251.8,173.5 256.8,173.5 261.9,173.5 266.9,173.5 271.9,173.5 276.9,173.5 281.9,173.5 287.0,173.5 292.0,173.5 297.0,173.5 302.0,173.5 307.0,173.5 312.1,173.5 317.1,173.5 322.1,173.5 327.1,173.5 332.1,173.5 337.2,173.5 342.2,173.2 347.2,170.4 352.2,168.2 357.2,166.5 362.3,166.5 367.3,166.5 372.3,166.5 377.3,166.5 382.4,166.5 387.4,166.5 392.4,166.5 397.4,166.5 402.4,166.5 407.5,166.5 412.5,167.9 417.5,169.4 422.5,171.0 427.5,172.6 432.6,173.5 437.6,173.5 442.6,173.5 447.6,173.5 452.6,173.5 457.7,173.5 462.7,173.5 467.7,173.5 472.7,173.5 477.8,173.5 482.8,173.5 487.8,172.6 492.8,170.9 497.8,169.4 502.9,168.1 507.9,167.0 512.9,166.5 517.9,166.5 522.9,166.5 528.0,166.5 533.0,166.9 538.0,168.0 538.0,173.5" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,173.6 61.0,173.6 66.0,173.6 71.1,173.6 76.1,173.6 81.1,173.6 86.1,173.6 91.1,173.6 96.2,173.6 101.2,173.6 106.2,173.6 111.2,173.7 116.2,173.6 121.3,173.5 126.3,173.8 131.3,173.6 136.3,173.7 141.4,174.2 146.4,174.5 151.4,175.1 156.4,175.9 161.4,176.8 166.5,177.6 171.5,178.2 176.5,178.1 181.5,177.1 186.5,174.8 191.6,171.4 196.6,166.8 201.6,166.5 206.6,166.5 211.6,166.5 216.7,166.5 221.7,166.5 226.7,166.5 231.7,166.5 236.8,166.5 241.8,167.0 246.8,172.8 251.8,178.5 256.8,180.5 261.9,180.5 266.9,180.5 271.9,180.5 276.9,180.5 281.9,180.5 287.0,180.5 292.0,180.5 297.0,180.5 302.0,180.5 307.0,180.5 312.1,180.5 317.1,180.5 322.1,180.5 327.1,180.5 332.1,179.2 337.2,176.1 342.2,173.2 347.2,170.4 352.2,168.2 357.2,166.5 362.3,166.5 367.3,166.5 372.3,166.5 377.3,166.5 382.4,166.5 387.4,166.5 392.4,166.5 397.4,166.5 402.4,166.5 407.5,166.5 412.5,167.9 417.5,169.4 422.5,171.0 427.5,172.6 432.6,174.4 437.6,176.0 442.6,177.7 447.6,179.1 452.6,179.7 457.7,180.4 462.7,179.8 467.7,179.1 472.7,177.8 477.8,176.1 482.8,174.4 487.8,172.6 492.8,170.9 497.8,169.4 502.9,168.1 507.9,167.0 512.9,166.5 517.9,166.5 522.9,166.5 528.0,166.5 533.0,166.9 538.0,168.0" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="176.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">22</text>
+<line x1="56" y1="154.0" x2="538" y2="154.0" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,154.0 56.0,154.0 61.0,154.0 66.0,154.0 71.1,154.0 76.1,154.0 81.1,154.0 86.1,154.0 91.1,154.0 96.2,154.0 101.2,154.0 106.2,154.0 111.2,154.0 116.2,154.0 121.3,154.0 126.3,154.0 131.3,154.0 136.3,154.0 141.4,154.0 146.4,154.0 151.4,154.0 156.4,154.0 161.4,154.0 166.5,154.0 171.5,154.0 176.5,154.0 181.5,154.0 186.5,154.0 191.6,154.0 196.6,154.0 201.6,154.0 206.6,154.0 211.6,154.0 216.7,154.0 221.7,153.9 226.7,153.9 231.7,154.0 236.8,154.0 241.8,154.0 246.8,154.0 251.8,154.0 256.8,154.0 261.9,154.0 266.9,154.0 271.9,154.0 276.9,154.0 281.9,154.0 287.0,154.0 292.0,153.1 297.0,151.1 302.0,149.2 307.0,147.6 312.1,147.0 317.1,147.0 322.1,147.0 327.1,147.0 332.1,147.0 337.2,147.6 342.2,148.0 347.2,148.1 352.2,148.0 357.2,147.8 362.3,147.6 367.3,147.7 372.3,148.1 377.3,149.0 382.4,150.5 387.4,152.1 392.4,154.0 397.4,154.0 402.4,154.0 407.5,154.0 412.5,154.0 417.5,154.0 422.5,154.0 427.5,154.0 432.6,154.0 437.6,154.0 442.6,154.0 447.6,154.0 452.6,154.0 457.7,154.0 462.7,154.0 467.7,154.0 472.7,154.0 477.8,154.0 482.8,154.0 487.8,153.9 492.8,153.3 497.8,153.0 502.9,152.8 507.9,152.8 512.9,152.9 517.9,153.0 522.9,153.1 528.0,153.2 533.0,153.4 538.0,153.7 538.0,154.0" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,154.1 61.0,154.1 66.0,154.1 71.1,154.1 76.1,154.1 81.1,154.1 86.1,154.1 91.1,154.1 96.2,154.1 101.2,154.1 106.2,154.1 111.2,154.1 116.2,154.1 121.3,154.1 126.3,154.2 131.3,154.2 136.3,154.2 141.4,154.2 146.4,154.2 151.4,154.2 156.4,154.2 161.4,154.2 166.5,154.2 171.5,154.2 176.5,154.4 181.5,154.1 186.5,154.1 191.6,154.4 196.6,154.3 201.6,154.3 206.6,154.1 211.6,154.1 216.7,154.0 221.7,153.9 226.7,153.9 231.7,154.1 236.8,154.5 241.8,155.1 246.8,155.9 251.8,156.8 256.8,157.7 261.9,158.4 266.9,158.5 271.9,158.5 276.9,157.8 281.9,156.6 287.0,155.1 292.0,153.1 297.0,151.1 302.0,149.2 307.0,147.6 312.1,147.0 317.1,147.0 322.1,147.0 327.1,147.0 332.1,147.0 337.2,147.6 342.2,148.0 347.2,148.1 352.2,148.0 357.2,147.8 362.3,147.6 367.3,147.7 372.3,148.1 377.3,149.0 382.4,150.5 387.4,152.1 392.4,154.1 397.4,156.2 402.4,158.1 407.5,159.9 412.5,161.0 417.5,161.0 422.5,161.0 427.5,161.0 432.6,161.0 437.6,161.0 442.6,161.0 447.6,161.0 452.6,161.0 457.7,161.0 462.7,160.6 467.7,158.9 472.7,157.3 477.8,155.9 482.8,154.8 487.8,153.9 492.8,153.3 497.8,153.0 502.9,152.8 507.9,152.8 512.9,152.9 517.9,153.0 522.9,153.1 528.0,153.2 533.0,153.4 538.0,153.7" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="157.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">24</text>
+<line x1="56" y1="134.5" x2="538" y2="134.5" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,134.5 56.0,134.5 61.0,134.5 66.0,134.5 71.1,134.5 76.1,134.5 81.1,134.5 86.1,134.5 91.1,134.5 96.2,134.5 101.2,134.5 106.2,134.5 111.2,134.5 116.2,134.5 121.3,134.5 126.3,134.5 131.3,134.5 136.3,134.5 141.4,134.5 146.4,134.5 151.4,134.5 156.4,134.5 161.4,134.5 166.5,134.5 171.5,134.4 176.5,134.4 181.5,134.4 186.5,134.4 191.6,134.4 196.6,134.5 201.6,134.5 206.6,134.5 211.6,134.5 216.7,134.5 221.7,134.4 226.7,134.5 231.7,134.5 236.8,134.3 241.8,134.3 246.8,134.2 251.8,134.4 256.8,134.4 261.9,134.5 266.9,134.5 271.9,134.5 276.9,134.5 281.9,134.5 287.0,134.5 292.0,134.5 297.0,134.5 302.0,134.5 307.0,134.5 312.1,134.5 317.1,134.5 322.1,134.5 327.1,134.5 332.1,134.0 337.2,132.9 342.2,132.0 347.2,131.3 352.2,130.9 357.2,130.6 362.3,130.6 367.3,130.6 372.3,130.8 377.3,131.0 382.4,131.2 387.4,131.2 392.4,131.1 397.4,131.0 402.4,130.9 407.5,130.9 412.5,131.0 417.5,131.2 422.5,131.7 427.5,132.5 432.6,133.6 437.6,134.5 442.6,134.5 447.6,134.5 452.6,134.5 457.7,134.5 462.7,134.5 467.7,134.5 472.7,134.5 477.8,134.5 482.8,134.5 487.8,134.5 492.8,134.5 497.8,134.5 502.9,134.2 507.9,132.8 512.9,131.5 517.9,130.2 522.9,129.0 528.0,128.0 533.0,127.5 538.0,127.5 538.0,134.5" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,134.7 61.0,134.7 66.0,134.6 71.1,134.6 76.1,134.7 81.1,134.7 86.1,134.7 91.1,134.7 96.2,134.7 101.2,134.7 106.2,134.6 111.2,134.6 116.2,134.6 121.3,134.6 126.3,134.6 131.3,134.7 136.3,134.7 141.4,134.6 146.4,134.6 151.4,134.6 156.4,134.6 161.4,134.6 166.5,134.5 171.5,134.4 176.5,134.4 181.5,134.4 186.5,134.4 191.6,134.4 196.6,134.5 201.6,134.5 206.6,134.5 211.6,134.5 216.7,134.5 221.7,134.4 226.7,134.5 231.7,134.5 236.8,134.3 241.8,134.3 246.8,134.2 251.8,134.4 256.8,134.4 261.9,134.6 266.9,134.9 271.9,135.2 276.9,135.6 281.9,136.2 287.0,136.8 292.0,137.4 297.0,138.0 302.0,138.1 307.0,138.3 312.1,137.9 317.1,137.4 322.1,136.4 327.1,135.3 332.1,134.0 337.2,132.9 342.2,132.0 347.2,131.3 352.2,130.9 357.2,130.6 362.3,130.6 367.3,130.6 372.3,130.8 377.3,131.0 382.4,131.2 387.4,131.2 392.4,131.1 397.4,131.0 402.4,130.9 407.5,130.9 412.5,131.0 417.5,131.2 422.5,131.7 427.5,132.5 432.6,133.6 437.6,134.7 442.6,136.0 447.6,137.3 452.6,138.4 457.7,139.3 462.7,139.8 467.7,140.2 472.7,140.0 477.8,139.6 482.8,138.9 487.8,138.0 492.8,136.8 497.8,135.6 502.9,134.2 507.9,132.8 512.9,131.5 517.9,130.2 522.9,129.0 528.0,128.0 533.0,127.5 538.0,127.5" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="137.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">26</text>
+<line x1="56" y1="115.1" x2="538" y2="115.1" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,115.1 56.0,115.1 61.0,115.1 66.0,115.1 71.1,115.1 76.1,115.1 81.1,115.1 86.1,115.1 91.1,115.1 96.2,115.1 101.2,115.1 106.2,115.1 111.2,115.1 116.2,115.1 121.3,115.1 126.3,115.1 131.3,115.1 136.3,115.1 141.4,115.1 146.4,115.1 151.4,115.1 156.4,115.1 161.4,115.1 166.5,115.0 171.5,115.0 176.5,115.0 181.5,115.0 186.5,115.0 191.6,115.0 196.6,115.0 201.6,115.0 206.6,115.0 211.6,115.1 216.7,115.1 221.7,115.1 226.7,115.1 231.7,115.1 236.8,115.1 241.8,115.1 246.8,115.1 251.8,115.1 256.8,115.1 261.9,115.1 266.9,115.1 271.9,115.1 276.9,115.0 281.9,115.0 287.0,115.1 292.0,115.1 297.0,115.1 302.0,115.1 307.0,115.1 312.1,115.1 317.1,115.1 322.1,115.1 327.1,115.1 332.1,115.1 337.2,115.1 342.2,115.1 347.2,115.1 352.2,115.1 357.2,115.1 362.3,114.6 367.3,113.8 372.3,112.9 377.3,112.3 382.4,111.8 387.4,111.6 392.4,111.5 397.4,111.7 402.4,112.0 407.5,112.5 412.5,112.9 417.5,113.3 422.5,113.7 427.5,114.0 432.6,114.1 437.6,114.3 442.6,114.3 447.6,114.3 452.6,114.3 457.7,114.3 462.7,114.4 467.7,114.5 472.7,114.6 477.8,114.8 482.8,115.0 487.8,115.1 492.8,115.1 497.8,115.1 502.9,115.1 507.9,115.1 512.9,115.1 517.9,115.1 522.9,115.1 528.0,115.1 533.0,115.1 538.0,115.1 538.0,115.1" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,115.1 61.0,115.1 66.0,115.1 71.1,115.1 76.1,115.1 81.1,115.1 86.1,115.1 91.1,115.1 96.2,115.1 101.2,115.1 106.2,115.1 111.2,115.1 116.2,115.1 121.3,115.1 126.3,115.1 131.3,115.1 136.3,115.1 141.4,115.1 146.4,115.1 151.4,115.1 156.4,115.1 161.4,115.1 166.5,115.0 171.5,115.0 176.5,115.0 181.5,115.0 186.5,115.0 191.6,115.0 196.6,115.0 201.6,115.0 206.6,115.0 211.6,115.1 216.7,115.1 221.7,115.1 226.7,115.1 231.7,115.1 236.8,115.2 241.8,115.2 246.8,115.2 251.8,115.2 256.8,115.2 261.9,115.2 266.9,115.1 271.9,115.1 276.9,115.0 281.9,115.0 287.0,115.1 292.0,115.1 297.0,115.2 302.0,115.7 307.0,115.6 312.1,116.3 317.1,116.9 322.1,117.4 327.1,117.7 332.1,117.9 337.2,117.9 342.2,117.6 347.2,117.1 352.2,116.4 357.2,115.6 362.3,114.6 367.3,113.8 372.3,112.9 377.3,112.3 382.4,111.8 387.4,111.6 392.4,111.5 397.4,111.7 402.4,112.0 407.5,112.5 412.5,112.9 417.5,113.3 422.5,113.7 427.5,114.0 432.6,114.1 437.6,114.3 442.6,114.3 447.6,114.3 452.6,114.3 457.7,114.3 462.7,114.4 467.7,114.5 472.7,114.6 477.8,114.8 482.8,115.0 487.8,115.2 492.8,115.4 497.8,115.6 502.9,115.8 507.9,116.0 512.9,116.2 517.9,116.3 522.9,116.5 528.0,116.6 533.0,116.7 538.0,116.8" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="118.3" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">28</text>
+<line x1="56" y1="95.6" x2="538" y2="95.6" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,95.6 56.0,95.6 61.0,95.6 66.0,95.6 71.1,95.6 76.1,95.6 81.1,95.6 86.1,95.6 91.1,95.6 96.2,95.6 101.2,95.6 106.2,95.6 111.2,95.6 116.2,95.6 121.3,95.6 126.3,95.6 131.3,95.6 136.3,95.6 141.4,95.6 146.4,95.6 151.4,95.6 156.4,95.6 161.4,95.6 166.5,95.6 171.5,95.6 176.5,95.6 181.5,95.6 186.5,95.6 191.6,95.6 196.6,95.6 201.6,95.6 206.6,95.6 211.6,95.6 216.7,95.6 221.7,95.6 226.7,95.6 231.7,95.6 236.8,95.6 241.8,95.6 246.8,95.6 251.8,95.6 256.8,95.6 261.9,95.6 266.9,95.6 271.9,95.6 276.9,95.6 281.9,95.6 287.0,95.6 292.0,95.6 297.0,95.6 302.0,95.4 307.0,95.3 312.1,95.4 317.1,95.4 322.1,95.5 327.1,95.6 332.1,95.6 337.2,95.6 342.2,95.6 347.2,95.6 352.2,95.6 357.2,95.6 362.3,95.6 367.3,95.6 372.3,95.6 377.3,95.6 382.4,95.6 387.4,95.6 392.4,95.6 397.4,95.6 402.4,95.2 407.5,94.9 412.5,94.5 417.5,94.1 422.5,93.9 427.5,93.7 432.6,93.7 437.6,93.8 442.6,93.9 447.6,94.1 452.6,94.3 457.7,94.5 462.7,94.7 467.7,94.8 472.7,94.7 477.8,94.6 482.8,94.5 487.8,94.2 492.8,93.8 497.8,93.5 502.9,93.1 507.9,92.8 512.9,92.7 517.9,92.9 522.9,93.1 528.0,93.4 533.0,94.0 538.0,94.8 538.0,95.6" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,95.6 61.0,95.6 66.0,95.6 71.1,95.6 76.1,95.6 81.1,95.6 86.1,95.6 91.1,95.6 96.2,95.6 101.2,95.6 106.2,95.6 111.2,95.6 116.2,95.7 121.3,95.7 126.3,95.7 131.3,95.7 136.3,95.6 141.4,95.7 146.4,95.7 151.4,95.7 156.4,95.7 161.4,95.7 166.5,95.7 171.5,95.7 176.5,95.7 181.5,95.7 186.5,95.7 191.6,95.6 196.6,95.6 201.6,95.6 206.6,95.7 211.6,95.6 216.7,95.6 221.7,95.7 226.7,95.8 231.7,95.8 236.8,95.8 241.8,95.9 246.8,95.9 251.8,95.9 256.8,96.0 261.9,96.1 266.9,96.0 271.9,96.0 276.9,96.0 281.9,95.9 287.0,95.8 292.0,95.6 297.0,95.6 302.0,95.4 307.0,95.3 312.1,95.4 317.1,95.4 322.1,95.5 327.1,95.7 332.1,95.9 337.2,96.1 342.2,96.3 347.2,96.6 352.2,96.8 357.2,97.0 362.3,96.8 367.3,96.9 372.3,97.1 377.3,97.0 382.4,96.9 387.4,96.7 392.4,96.4 397.4,95.8 402.4,95.2 407.5,94.9 412.5,94.5 417.5,94.1 422.5,93.9 427.5,93.7 432.6,93.7 437.6,93.8 442.6,93.9 447.6,94.1 452.6,94.3 457.7,94.5 462.7,94.7 467.7,94.8 472.7,94.7 477.8,94.6 482.8,94.5 487.8,94.2 492.8,93.8 497.8,93.5 502.9,93.1 507.9,92.8 512.9,92.7 517.9,92.9 522.9,93.1 528.0,93.4 533.0,94.0 538.0,94.8" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="98.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">30</text>
+<line x1="56" y1="76.1" x2="538" y2="76.1" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,76.1 56.0,76.1 61.0,76.1 66.0,76.1 71.1,76.1 76.1,76.1 81.1,76.1 86.1,76.1 91.1,76.1 96.2,76.1 101.2,76.1 106.2,76.1 111.2,76.1 116.2,76.1 121.3,76.1 126.3,76.1 131.3,76.1 136.3,76.1 141.4,76.1 146.4,76.1 151.4,76.1 156.4,76.1 161.4,76.1 166.5,76.1 171.5,76.1 176.5,76.1 181.5,76.1 186.5,76.1 191.6,76.1 196.6,76.1 201.6,76.1 206.6,76.1 211.6,76.1 216.7,76.1 221.7,76.1 226.7,76.1 231.7,76.1 236.8,76.1 241.8,76.1 246.8,76.1 251.8,76.1 256.8,76.1 261.9,76.1 266.9,76.1 271.9,76.1 276.9,76.1 281.9,76.1 287.0,76.1 292.0,76.1 297.0,76.1 302.0,76.1 307.0,76.1 312.1,76.1 317.1,76.1 322.1,76.1 327.1,76.1 332.1,76.1 337.2,76.1 342.2,76.1 347.2,76.1 352.2,76.1 357.2,76.1 362.3,76.1 367.3,76.1 372.3,76.1 377.3,76.1 382.4,76.1 387.4,76.1 392.4,76.1 397.4,76.1 402.4,76.1 407.5,76.1 412.5,76.1 417.5,75.7 422.5,74.0 427.5,73.4 432.6,72.6 437.6,71.8 442.6,71.2 447.6,70.3 452.6,69.7 457.7,69.6 462.7,70.1 467.7,71.1 472.7,71.8 477.8,72.6 482.8,73.4 487.8,74.4 492.8,75.4 497.8,76.1 502.9,76.1 507.9,76.1 512.9,75.8 517.9,75.5 522.9,75.1 528.0,74.4 533.0,73.7 538.0,73.4 538.0,76.1" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,76.2 61.0,76.2 66.0,76.2 71.1,76.2 76.1,76.3 81.1,76.3 86.1,76.3 91.1,76.3 96.2,76.3 101.2,76.4 106.2,76.4 111.2,76.4 116.2,76.4 121.3,76.4 126.3,76.5 131.3,76.5 136.3,76.5 141.4,76.6 146.4,76.6 151.4,76.6 156.4,76.6 161.4,76.6 166.5,76.5 171.5,76.5 176.5,76.5 181.5,76.6 186.5,76.5 191.6,76.5 196.6,76.6 201.6,76.5 206.6,76.5 211.6,76.5 216.7,76.5 221.7,76.4 226.7,76.4 231.7,76.4 236.8,76.4 241.8,76.4 246.8,76.4 251.8,76.3 256.8,76.3 261.9,76.3 266.9,76.3 271.9,76.2 276.9,76.2 281.9,76.1 287.0,76.1 292.0,76.1 297.0,76.1 302.0,76.1 307.0,76.1 312.1,76.1 317.1,76.1 322.1,76.2 327.1,76.3 332.1,76.3 337.2,76.4 342.2,76.6 347.2,76.8 352.2,76.9 357.2,77.2 362.3,77.4 367.3,77.7 372.3,77.8 377.3,78.0 382.4,78.0 387.4,78.0 392.4,77.9 397.4,77.7 402.4,77.4 407.5,76.9 412.5,76.2 417.5,75.7 422.5,74.0 427.5,73.4 432.6,72.6 437.6,71.8 442.6,71.2 447.6,70.3 452.6,69.7 457.7,69.6 462.7,70.1 467.7,71.1 472.7,71.8 477.8,72.6 482.8,73.4 487.8,74.4 492.8,75.4 497.8,76.1 502.9,76.3 507.9,76.1 512.9,75.8 517.9,75.5 522.9,75.1 528.0,74.4 533.0,73.7 538.0,73.4" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="79.3" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">32</text>
+<line x1="56" y1="56.6" x2="538" y2="56.6" stroke="#DCD7CC" stroke-width="0.5"/>
+<polygon points="56.0,56.6 56.0,56.0 61.0,56.0 66.0,56.0 71.1,56.0 76.1,56.0 81.1,56.1 86.1,56.1 91.1,56.1 96.2,56.1 101.2,56.1 106.2,56.1 111.2,56.1 116.2,56.1 121.3,56.1 126.3,56.2 131.3,56.2 136.3,56.2 141.4,56.2 146.4,56.2 151.4,56.2 156.4,56.2 161.4,56.2 166.5,56.1 171.5,56.1 176.5,56.2 181.5,56.2 186.5,56.2 191.6,56.3 196.6,56.3 201.6,56.3 206.6,56.3 211.6,56.3 216.7,56.3 221.7,56.2 226.7,56.2 231.7,56.2 236.8,56.2 241.8,56.2 246.8,56.2 251.8,56.2 256.8,56.2 261.9,56.2 266.9,56.2 271.9,56.2 276.9,56.1 281.9,56.1 287.0,56.1 292.0,56.1 297.0,56.1 302.0,56.1 307.0,56.2 312.1,56.2 317.1,56.2 322.1,56.2 327.1,56.3 332.1,56.4 337.2,56.5 342.2,56.6 347.2,56.6 352.2,56.6 357.2,56.6 362.3,56.6 367.3,56.6 372.3,56.6 377.3,56.6 382.4,56.6 387.4,56.6 392.4,56.6 397.4,56.6 402.4,56.6 407.5,56.6 412.5,56.4 417.5,56.1 422.5,55.8 427.5,55.5 432.6,55.3 437.6,55.2 442.6,55.0 447.6,54.7 452.6,54.4 457.7,54.2 462.7,53.9 467.7,53.4 472.7,53.4 477.8,52.1 482.8,52.1 487.8,52.2 492.8,52.8 497.8,52.4 502.9,53.1 507.9,53.9 512.9,54.6 517.9,55.2 522.9,55.8 528.0,55.9 533.0,55.9 538.0,55.8 538.0,56.6" fill="#3A4750" fill-opacity="0.22"/>
+<polyline points="56.0,56.0 61.0,56.0 66.0,56.0 71.1,56.0 76.1,56.0 81.1,56.1 86.1,56.1 91.1,56.1 96.2,56.1 101.2,56.1 106.2,56.1 111.2,56.1 116.2,56.1 121.3,56.1 126.3,56.2 131.3,56.2 136.3,56.2 141.4,56.2 146.4,56.2 151.4,56.2 156.4,56.2 161.4,56.2 166.5,56.1 171.5,56.1 176.5,56.2 181.5,56.2 186.5,56.2 191.6,56.3 196.6,56.3 201.6,56.3 206.6,56.3 211.6,56.3 216.7,56.3 221.7,56.2 226.7,56.2 231.7,56.2 236.8,56.2 241.8,56.2 246.8,56.2 251.8,56.2 256.8,56.2 261.9,56.2 266.9,56.2 271.9,56.2 276.9,56.1 281.9,56.1 287.0,56.1 292.0,56.1 297.0,56.1 302.0,56.1 307.0,56.2 312.1,56.2 317.1,56.2 322.1,56.2 327.1,56.3 332.1,56.4 337.2,56.5 342.2,56.7 347.2,57.0 352.2,57.3 357.2,57.6 362.3,58.0 367.3,58.3 372.3,58.5 377.3,58.6 382.4,58.5 387.4,58.4 392.4,58.1 397.4,57.7 402.4,57.3 407.5,56.9 412.5,56.4 417.5,56.1 422.5,55.8 427.5,55.5 432.6,55.3 437.6,55.2 442.6,55.0 447.6,54.7 452.6,54.4 457.7,54.2 462.7,53.9 467.7,53.4 472.7,53.4 477.8,52.1 482.8,52.1 487.8,52.2 492.8,52.8 497.8,52.4 502.9,53.1 507.9,53.9 512.9,54.6 517.9,55.2 522.9,55.8 528.0,55.9 533.0,55.9 538.0,55.8" fill="none" stroke="#2B3A42" stroke-width="0.9"/>
+<text x="50" y="59.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">34</text>
+<line x1="92.8" y1="193.0" x2="330.1" y2="261.2" stroke="#B94A2F" stroke-width="2.2"/>
+<line x1="87.0" y1="193.0" x2="315.4" y2="124.8" stroke="#B94A2F" stroke-width="2.2"/>
+<line x1="289.4" y1="243.7" x2="378.5" y2="319.6" stroke="#1D5F8A" stroke-width="2.2" stroke-dasharray="5 3"/>
+<line x1="268.6" y1="142.3" x2="369.4" y2="66.4" stroke="#1D5F8A" stroke-width="2.2" stroke-dasharray="5 3"/>
+<circle cx="156.4" cy="212.5" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="236.8" cy="232.0" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="292.0" cy="251.5" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="141.4" cy="173.5" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="239.3" cy="154.0" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="271.9" cy="134.5" r="3.9" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<rect x="326.2" y="267.5" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="343.8" y="287.0" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="358.9" y="306.5" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="306.2" y="111.7" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="338.8" y="92.2" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="343.8" y="72.7" width="6.8" height="6.8" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+</g>
+<text x="50" y="332.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">6</text>
+<text x="50" y="313.1" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">8</text>
+<text x="50" y="293.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">10</text>
+<text x="50" y="274.1" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">12</text>
+<text x="50" y="254.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">14</text>
+<text x="50" y="235.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">16</text>
+<text x="50" y="215.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">18</text>
+<text x="50" y="196.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">20</text>
+<text x="50" y="176.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">22</text>
+<text x="50" y="157.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">24</text>
+<text x="50" y="137.7" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">26</text>
+<text x="50" y="118.3" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">28</text>
+<text x="50" y="98.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">30</text>
+<text x="50" y="79.3" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">32</text>
+<text x="50" y="59.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">34</text>
+<rect x="390" y="300" width="142" height="38" rx="4" fill="#FFF" fill-opacity="0.92" stroke="#D5CFC3" stroke-width="0.8"/>
+<circle cx="402" cy="312" r="3.5" fill="#B94A2F"/><line x1="396" y1="312" x2="408" y2="312" stroke="#B94A2F" stroke-width="1.8"/>
+<text x="414" y="315.5" font-size="9.2" fill="#2B3A42">直達波 V₁</text>
+<rect x="398.5" y="323" width="6.5" height="6.5" fill="#1D5F8A"/>
+<text x="414" y="330" font-size="9.2" fill="#2B3A42">臨界折射波 V₂</text>
+</svg></div>
+            </div>
+            <div class="chart-box">
+              <svg viewBox="0 0 680 350" class="chart-svg" role="img" aria-label="T-X 走時曲線與兩層速度擬合圖">
+<text x="60" y="20" font-size="12.5" font-weight="700" fill="#15252E">T-X 走時曲線與兩層線性擬合（Shot 101 與 Shot 106 雙向展開）</text>
+<rect x="60" y="40" width="594" height="260" fill="#FCFBFA" stroke="#D5CFC3" stroke-width="1"/>
+<line x1="60.0" y1="40" x2="60.0" y2="300" stroke="#E7E3D8"/>
+<text x="60.0" y="316" font-size="9.8" fill="#4A5560" text-anchor="middle" font-family="monospace">0</text>
+<line x1="151.4" y1="40" x2="151.4" y2="300" stroke="#E7E3D8"/>
+<text x="151.4" y="316" font-size="9.8" fill="#4A5560" text-anchor="middle" font-family="monospace">2</text>
+<line x1="242.8" y1="40" x2="242.8" y2="300" stroke="#E7E3D8"/>
+<text x="242.8" y="316" font-size="9.8" fill="#4A5560" text-anchor="middle" font-family="monospace">4</text>
+<line x1="334.2" y1="40" x2="334.2" y2="300" stroke="#E7E3D8"/>
+<text x="334.2" y="316" font-size="9.8" fill="#4A5560" text-anchor="middle" font-family="monospace">6</text>
+<line x1="425.5" y1="40" x2="425.5" y2="300" stroke="#E7E3D8"/>
+<text x="425.5" y="316" font-size="9.8" fill="#4A5560" text-anchor="middle" font-family="monospace">8</text>
+<line x1="516.9" y1="40" x2="516.9" y2="300" stroke="#E7E3D8"/>
+<text x="516.9" y="316" font-size="9.8" fill="#4A5560" text-anchor="middle" font-family="monospace">10</text>
+<line x1="608.3" y1="40" x2="608.3" y2="300" stroke="#E7E3D8"/>
+<text x="608.3" y="316" font-size="9.8" fill="#4A5560" text-anchor="middle" font-family="monospace">12</text>
+<line x1="60" y1="300.0" x2="654" y2="300.0" stroke="#E7E3D8"/>
+<text x="52" y="303.5" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">0</text>
+<line x1="60" y1="262.9" x2="654" y2="262.9" stroke="#E7E3D8"/>
+<text x="52" y="266.4" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">5</text>
+<line x1="60" y1="225.7" x2="654" y2="225.7" stroke="#E7E3D8"/>
+<text x="52" y="229.2" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">10</text>
+<line x1="60" y1="188.6" x2="654" y2="188.6" stroke="#E7E3D8"/>
+<text x="52" y="192.1" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">15</text>
+<line x1="60" y1="151.4" x2="654" y2="151.4" stroke="#E7E3D8"/>
+<text x="52" y="154.9" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">20</text>
+<line x1="60" y1="114.3" x2="654" y2="114.3" stroke="#E7E3D8"/>
+<text x="52" y="117.8" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">25</text>
+<line x1="60" y1="77.1" x2="654" y2="77.1" stroke="#E7E3D8"/>
+<text x="52" y="80.6" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">30</text>
+<line x1="60" y1="40.0" x2="654" y2="40.0" stroke="#E7E3D8"/>
+<text x="52" y="43.5" font-size="9.8" fill="#4A5560" text-anchor="end" font-family="monospace">35</text>
+<text x="357.0" y="338" font-size="11" fill="#2B3A42" text-anchor="middle">偏移距 |Offset| (m)</text>
+<text x="16" y="170.0" font-size="11" fill="#2B3A42" text-anchor="middle" transform="rotate(-90 16 170.0)">初達波抵達時間 T (ms)</text>
+<line x1="60.0" y1="272.8" x2="370.7" y2="102.3" stroke="#B94A2F" stroke-width="2.1"/>
+<line x1="60.0" y1="171.3" x2="338.7" y2="119.8" stroke="#B94A2F" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.75"/>
+<line x1="338.7" y1="119.8" x2="635.7" y2="64.8" stroke="#B94A2F" stroke-width="2.1" stroke-dasharray="6 3"/>
+<line x1="60.0" y1="277.1" x2="370.7" y2="112.9" stroke="#1D5F8A" stroke-width="2.1"/>
+<line x1="325.0" y1="137.0" x2="635.7" y2="72.0" stroke="#1D5F8A" stroke-width="2.1" stroke-dasharray="6 3"/>
+<circle cx="151.4" cy="225.7" r="4.5" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="242.8" cy="166.3" r="4.5" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="334.2" cy="125.4" r="4.5" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<rect x="421.5" y="93.6" width="8" height="8" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<rect x="512.9" y="80.6" width="8" height="8" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<rect x="604.3" y="69.4" width="8" height="8" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<polygon points="151.4,231.9 146.9,240.7 155.9,240.7" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<polygon points="242.8,159.4 238.3,168.2 247.3,168.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<polygon points="334.2,135.3 329.7,144.1 338.7,144.1" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<polygon points="425.5,107.4 430.5,112.4 425.5,117.4 420.5,112.4" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<polygon points="516.9,83.3 521.9,88.3 516.9,93.3 511.9,88.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<polygon points="608.3,79.6 613.3,84.6 608.3,89.6 603.3,84.6" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="151.4" cy="209.0" r="4" fill="#2C6E58" stroke="#FFF" stroke-width="1"/>
+<circle cx="242.8" cy="147.7" r="4" fill="#2C6E58" stroke="#FFF" stroke-width="1"/>
+<circle cx="334.2" cy="110.6" r="4" fill="#2C6E58" stroke="#FFF" stroke-width="1"/>
+<circle cx="425.5" cy="93.9" r="4" fill="#2C6E58" stroke="#FFF" stroke-width="1"/>
+<circle cx="516.9" cy="86.4" r="4" fill="#2C6E58" stroke="#FFF" stroke-width="1"/>
+<circle cx="60.0" cy="171.3" r="3.5" fill="#B94A2F"/>
+<line x1="69.1" y1="171.3" x2="105.7" y2="103.1" stroke="#B94A2F" stroke-width="1"/>
+<rect x="85.1" y="68.2" width="184" height="32" rx="4" fill="#FFF6F4" stroke="#B94A2F" stroke-width="0.9"/>
+<text x="94.3" y="83.1" font-size="9.2" font-weight="700" fill="#8C311B">截距 Tᵢ ≈ 17.3 ms（扣 t₀=3.7 ms）</text>
+<text x="94.3" y="97.2" font-size="8.8" fill="#8C311B">→ 修正截距 13.7 ms，h ≈ 2.15 m</text>
+<line x1="338.7" y1="119.8" x2="389.0" y2="192.3" stroke="#15252E" stroke-width="1"/>
+<rect x="389.0" y="182.6" width="110" height="20" rx="4" fill="#F4F6F7" stroke="#6E7A82" stroke-width="0.8"/>
+<text x="444.0" y="194.5" font-size="9.2" font-weight="700" fill="#15252E" text-anchor="middle">交錯距離 Xᶜ ≈ 6.10 m</text>
+<rect x="361.6" y="225.7" width="265" height="60" rx="4" fill="#FFF" fill-opacity="0.95" stroke="#D5CFC3" stroke-width="0.9"/>
+<circle cx="375.6" cy="239.7" r="4" fill="#2C6E58"/><text x="387.6" y="243.2" font-size="9.1" fill="#2B3A42">Shot 101 (0 m, 2 pt)｜V₁=302, V₂≈1231 m/s</text>
+<circle cx="375.6" cy="255.7" r="4" fill="#B94A2F"/><text x="387.6" y="259.2" font-size="9.1" fill="#2B3A42">Shot 106 北側 (2 pt)｜V₁=296, V₂=879 m/s</text>
+<polygon points="375.6,267.7 371.1,275.7 380.1,275.7" fill="#1D5F8A"/><text x="387.6" y="275.2" font-size="9.1" fill="#2B3A42">Shot 106 南側 (3 pt)｜V₁=308, V₂=777 m/s</text>
+</svg>
+              <p class="chart-caption">
+                圖 2：由 PDF 向量波形真實重繪之 Shot 101（單向正測）與 Shot 106（雙向展開）初達波判讀，以及兩層速度線性擬合 T-X 走時曲線。Shot 106 北側在扣除觸發靜態延遲（t₀ = 3.67 ms）後，推估第一層厚度 h ≈ 2.15 m、交錯距離 Xᶜ ≈ 6.10 m、臨界距離約 1.54 m；南側扣除 t₀ = 3.08 ms 後 h ≈ 1.91 m。
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 2: SNR & Filtering -->
+          <div class="tab-panel panel-snr">
+            <div class="card">
+              <div class="chart-box" style="margin-top:0;"><svg viewBox="0 0 720 340" class="chart-svg" role="img" aria-label="全測線 12 砲 SNR 隨偏移距衰減曲線圖">
+<text x="60" y="20" font-size="12.5" font-weight="700" fill="#15252E">全測線 12 砲訊噪比（SNR）隨絕對偏移距衰減與帶通濾波效益</text>
+<rect x="60" y="40" width="634" height="252" fill="#FCFBFA" stroke="#D5CFC3" stroke-width="1"/>
+<rect x="60.0" y="40" width="184.9" height="252" fill="#2C6E58" fill-opacity="0.06"/>
+<line x1="60.0" y1="40" x2="60.0" y2="292" stroke="#E7E3D8"/>
+<text x="60.0" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">0</text>
+<line x1="112.8" y1="40" x2="112.8" y2="292" stroke="#E7E3D8"/>
+<text x="112.8" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">4</text>
+<line x1="165.7" y1="40" x2="165.7" y2="292" stroke="#E7E3D8"/>
+<text x="165.7" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">8</text>
+<line x1="218.5" y1="40" x2="218.5" y2="292" stroke="#E7E3D8"/>
+<text x="218.5" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">12</text>
+<line x1="271.3" y1="40" x2="271.3" y2="292" stroke="#E7E3D8"/>
+<text x="271.3" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">16</text>
+<line x1="324.2" y1="40" x2="324.2" y2="292" stroke="#E7E3D8"/>
+<text x="324.2" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">20</text>
+<line x1="377.0" y1="40" x2="377.0" y2="292" stroke="#E7E3D8"/>
+<text x="377.0" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">24</text>
+<line x1="429.8" y1="40" x2="429.8" y2="292" stroke="#E7E3D8"/>
+<text x="429.8" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">28</text>
+<line x1="482.7" y1="40" x2="482.7" y2="292" stroke="#E7E3D8"/>
+<text x="482.7" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">32</text>
+<line x1="535.5" y1="40" x2="535.5" y2="292" stroke="#E7E3D8"/>
+<text x="535.5" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">36</text>
+<line x1="588.3" y1="40" x2="588.3" y2="292" stroke="#E7E3D8"/>
+<text x="588.3" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">40</text>
+<line x1="641.2" y1="40" x2="641.2" y2="292" stroke="#E7E3D8"/>
+<text x="641.2" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">44</text>
+<line x1="694.0" y1="40" x2="694.0" y2="292" stroke="#E7E3D8"/>
+<text x="694.0" y="308" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">48</text>
+<line x1="60" y1="257.2" x2="694" y2="257.2" stroke="#E7E3D8"/>
+<text x="52" y="260.7" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">0</text>
+<line x1="60" y1="213.8" x2="694" y2="213.8" stroke="#E7E3D8"/>
+<text x="52" y="217.3" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">10</text>
+<line x1="60" y1="170.3" x2="694" y2="170.3" stroke="#E7E3D8"/>
+<text x="52" y="173.8" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">20</text>
+<line x1="60" y1="126.9" x2="694" y2="126.9" stroke="#E7E3D8"/>
+<text x="52" y="130.4" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">30</text>
+<line x1="60" y1="83.4" x2="694" y2="83.4" stroke="#E7E3D8"/>
+<text x="52" y="86.9" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">40</text>
+<text x="377.0" y="329" font-size="11" fill="#2B3A42" text-anchor="middle">絕對偏移距 |Offset| (m)</text>
+<text x="16" y="166.0" font-size="11" fill="#2B3A42" text-anchor="middle" transform="rotate(-90 16 166.0)">訊噪比 SNR (dB)</text>
+<polygon points="86.4,48.1 112.8,74.5 139.2,101.3 165.7,104.8 192.1,131.7 218.5,169.7 244.9,182.6 271.3,182.6 297.8,203.3 324.2,214.6 350.6,228.3 377.0,218.6 403.4,227.0 429.8,243.3 456.2,246.4 482.7,232.7 509.1,225.0 535.5,259.1 561.9,248.5 588.3,251.3 614.8,231.3 641.2,240.0 667.6,243.7 667.6,243.7 641.2,246.0 614.8,259.4 588.3,261.0 561.9,260.6 535.5,263.5 509.1,255.2 482.7,259.0 456.2,264.1 429.8,258.4 403.4,268.2 377.0,258.0 350.6,255.0 324.2,259.3 297.8,249.1 271.3,235.8 244.9,224.5 218.5,214.0 192.1,210.9 165.7,180.8 139.2,149.7 112.8,123.3 86.4,118.1" fill="#B94A2F" fill-opacity="0.14"/>
+<polyline points="86.4,84.6 112.8,111.8 139.2,117.9 165.7,141.3 192.1,172.2 218.5,189.1 244.9,206.8 271.3,206.1 297.8,229.8 324.2,241.9 350.6,240.3 377.0,247.0 403.4,253.9 429.8,251.4 456.2,254.8 482.7,247.9 509.1,237.0 535.5,261.7 561.9,251.7 588.3,257.1 614.8,252.8 641.2,243.0 667.6,243.7" fill="none" stroke="#B94A2F" stroke-width="2.2"/>
+<circle cx="86.4" cy="84.6" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="112.8" cy="111.8" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="139.2" cy="117.9" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="165.7" cy="141.3" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="192.1" cy="172.2" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="218.5" cy="189.1" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="244.9" cy="206.8" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="271.3" cy="206.1" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="297.8" cy="229.8" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="324.2" cy="241.9" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="350.6" cy="240.3" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="377.0" cy="247.0" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="403.4" cy="253.9" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="429.8" cy="251.4" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="456.2" cy="254.8" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="482.7" cy="247.9" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="509.1" cy="237.0" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="535.5" cy="261.7" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="561.9" cy="251.7" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="588.3" cy="257.1" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="614.8" cy="252.8" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="641.2" cy="243.0" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="667.6" cy="243.7" r="3.2" fill="#B94A2F" stroke="#FFF" stroke-width="0.8"/>
+<polygon points="86.4,158.7 112.8,140.8 139.2,129.7 165.7,100.5 192.1,123.7 218.5,120.8 244.9,125.4 271.3,143.8 297.8,157.5 324.2,174.9 350.6,187.0 377.0,197.2 403.4,211.2 429.8,204.5 456.2,218.6 482.7,210.0 509.1,225.7 535.5,244.8 561.9,217.7 588.3,230.5 614.8,236.2 641.2,266.6 667.6,254.5 667.6,254.5 641.2,272.7 614.8,244.7 588.3,263.4 561.9,246.6 535.5,250.1 509.1,246.9 482.7,241.3 456.2,240.9 429.8,233.1 403.4,224.9 377.0,241.0 350.6,218.1 324.2,193.4 297.8,177.9 271.3,168.0 244.9,163.7 218.5,162.3 192.1,150.9 165.7,154.3 139.2,168.3 112.8,170.6 86.4,195.4" fill="#1D5F8A" fill-opacity="0.14"/>
+<polyline points="86.4,179.2 112.8,156.6 139.2,140.9 165.7,140.2 192.1,137.2 218.5,132.2 244.9,150.9 271.3,161.4 297.8,168.0 324.2,185.9 350.6,201.9 377.0,217.5 403.4,219.8 429.8,218.8 456.2,230.1 482.7,233.1 509.1,233.8 535.5,245.7 561.9,238.4 588.3,244.8 614.8,237.1 641.2,269.6 667.6,254.5" fill="none" stroke="#1D5F8A" stroke-width="2.2"/>
+<circle cx="86.4" cy="179.2" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="112.8" cy="156.6" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="139.2" cy="140.9" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="165.7" cy="140.2" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="192.1" cy="137.2" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="218.5" cy="132.2" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="244.9" cy="150.9" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="271.3" cy="161.4" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="297.8" cy="168.0" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="324.2" cy="185.9" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="350.6" cy="201.9" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="377.0" cy="217.5" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="403.4" cy="219.8" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="429.8" cy="218.8" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="456.2" cy="230.1" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="482.7" cy="233.1" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="509.1" cy="233.8" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="535.5" cy="245.7" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="561.9" cy="238.4" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="588.3" cy="244.8" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="614.8" cy="237.1" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="641.2" cy="269.6" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<circle cx="667.6" cy="254.5" r="3.2" fill="#1D5F8A" stroke="#FFF" stroke-width="0.8"/>
+<line x1="60" y1="205.1" x2="694" y2="205.1" stroke="#15252E" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="688" y="200.1" font-size="9.2" font-weight="700" fill="#15252E" text-anchor="end">12 dB 篩選門檻</text>
+<line x1="244.9" y1="206.8" x2="178.9" y2="244.2" stroke="#B94A2F" stroke-width="1.1"/>
+<rect x="79.8" y="233.3" width="112" height="28" rx="4" fill="#FFF" stroke="#B94A2F" stroke-width="0.9"/>
+<text x="135.8" y="243.3" font-size="8.8" font-weight="700" fill="#8C311B" text-anchor="middle">原始有效邊界 ~14–16 m</text>
+<line x1="350.6" y1="202.1" x2="416.6" y2="155.1" stroke="#1D5F8A" stroke-width="1.1"/>
+<rect x="396.8" y="131.2" width="146" height="28" rx="4" fill="#FFF" stroke="#1D5F8A" stroke-width="0.9"/>
+<text x="469.8" y="143.4" font-size="8.8" font-weight="700" fill="#134261" text-anchor="middle">濾波後延伸至 ~20–22 m</text>
+<rect x="396.8" y="50" width="250" height="44" rx="4" fill="#FFF" fill-opacity="0.94" stroke="#D5CFC3" stroke-width="0.8"/>
+<line x1="406.8" y1="65" x2="422.8" y2="65" stroke="#B94A2F" stroke-width="2.2"/><text x="429.8" y="68.5" font-size="9.2" fill="#2B3A42">原始波形中位數與四分位距 (IQR)</text>
+<line x1="406.8" y1="82" x2="422.8" y2="82" stroke="#1D5F8A" stroke-width="2.2"/><text x="429.8" y="85.5" font-size="9.2" fill="#2B3A42">40–250 Hz 帶通濾波後中位數與 IQR</text>
+</svg></div>
+              <div class="stat-row">
+                <div class="stat-box">
+                  <div class="stat-num ochre">44.7%</div>
+                  <div class="stat-desc">原始波形 SNR ≥ 12 dB（113 / 253 道，|off| ≥ 4 m）</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num ocean">68.8%</div>
+                  <div class="stat-desc">40–250 Hz 帶通濾波後達標（174 / 253 道）</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">14–16 m → 20–22 m</div>
+                  <div class="stat-desc">SNR = 12 dB 有效判讀距離延伸</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num ochre">11.6% – 24.0%</div>
+                  <div class="stat-desc">各道截波比例（≥35 pt），CH 15 最低、CH 20 最高</div>
+                </div>
+              </div>
+              <details class="data-details">
+                <summary>展開：SNR 隨絕對偏移距完整統計表（2–46 m，共 23 組距離）</summary>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>絕對偏移距</th><th>道數</th><th>原始 SNR 中位數</th><th>原始達標數 (%)</th><th>濾波 SNR 中位數</th><th>濾波達標數 (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+            <td class="mono">2 m</td>
+            <td class="mono">23</td>
+            <td class="mono pass">39.7 dB</td>
+            <td class="mono">22 (95.7%)</td>
+            <td class="mono pass">18.0 dB</td>
+            <td class="mono">21 (91.3%)</td>
+        </tr>
+<tr>
+            <td class="mono">4 m</td>
+            <td class="mono">22</td>
+            <td class="mono pass">33.5 dB</td>
+            <td class="mono">21 (95.5%)</td>
+            <td class="mono pass">23.2 dB</td>
+            <td class="mono">21 (95.5%)</td>
+        </tr>
+<tr>
+            <td class="mono">6 m</td>
+            <td class="mono">21</td>
+            <td class="mono pass">32.1 dB</td>
+            <td class="mono">21 (100.0%)</td>
+            <td class="mono pass">26.8 dB</td>
+            <td class="mono">20 (95.2%)</td>
+        </tr>
+<tr>
+            <td class="mono">8 m</td>
+            <td class="mono">20</td>
+            <td class="mono pass">26.7 dB</td>
+            <td class="mono">20 (100.0%)</td>
+            <td class="mono pass">26.9 dB</td>
+            <td class="mono">20 (100.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">10 m</td>
+            <td class="mono">19</td>
+            <td class="mono pass">19.6 dB</td>
+            <td class="mono">14 (73.7%)</td>
+            <td class="mono pass">27.6 dB</td>
+            <td class="mono">19 (100.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">12 m</td>
+            <td class="mono">18</td>
+            <td class="mono pass">15.7 dB</td>
+            <td class="mono">11 (61.1%)</td>
+            <td class="mono pass">28.8 dB</td>
+            <td class="mono">18 (100.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">14 m</td>
+            <td class="mono">17</td>
+            <td class="mono fail">11.6 dB</td>
+            <td class="mono">8 (47.1%)</td>
+            <td class="mono pass">24.5 dB</td>
+            <td class="mono">14 (82.4%)</td>
+        </tr>
+<tr>
+            <td class="mono">16 m</td>
+            <td class="mono">16</td>
+            <td class="mono fail">11.8 dB</td>
+            <td class="mono">8 (50.0%)</td>
+            <td class="mono pass">22.1 dB</td>
+            <td class="mono">14 (87.5%)</td>
+        </tr>
+<tr>
+            <td class="mono">18 m</td>
+            <td class="mono">15</td>
+            <td class="mono fail">6.3 dB</td>
+            <td class="mono">4 (26.7%)</td>
+            <td class="mono pass">20.5 dB</td>
+            <td class="mono">13 (86.7%)</td>
+        </tr>
+<tr>
+            <td class="mono">20 m</td>
+            <td class="mono">14</td>
+            <td class="mono fail">3.5 dB</td>
+            <td class="mono">2 (14.3%)</td>
+            <td class="mono pass">16.4 dB</td>
+            <td class="mono">12 (85.7%)</td>
+        </tr>
+<tr>
+            <td class="mono">22 m</td>
+            <td class="mono">13</td>
+            <td class="mono fail">3.9 dB</td>
+            <td class="mono">1 (7.7%)</td>
+            <td class="mono pass">12.7 dB</td>
+            <td class="mono">8 (61.5%)</td>
+        </tr>
+<tr>
+            <td class="mono">24 m</td>
+            <td class="mono">12</td>
+            <td class="mono fail">2.4 dB</td>
+            <td class="mono">1 (8.3%)</td>
+            <td class="mono fail">9.2 dB</td>
+            <td class="mono">5 (41.7%)</td>
+        </tr>
+<tr>
+            <td class="mono">26 m</td>
+            <td class="mono">11</td>
+            <td class="mono fail">0.8 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">8.6 dB</td>
+            <td class="mono">1 (9.1%)</td>
+        </tr>
+<tr>
+            <td class="mono">28 m</td>
+            <td class="mono">10</td>
+            <td class="mono fail">1.3 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">8.8 dB</td>
+            <td class="mono">3 (30.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">30 m</td>
+            <td class="mono">9</td>
+            <td class="mono fail">0.6 dB</td>
+            <td class="mono">1 (11.1%)</td>
+            <td class="mono fail">6.2 dB</td>
+            <td class="mono">2 (22.2%)</td>
+        </tr>
+<tr>
+            <td class="mono">32 m</td>
+            <td class="mono">8</td>
+            <td class="mono fail">2.2 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">5.6 dB</td>
+            <td class="mono">2 (25.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">34 m</td>
+            <td class="mono">7</td>
+            <td class="mono fail">4.7 dB</td>
+            <td class="mono">1 (14.3%)</td>
+            <td class="mono fail">5.4 dB</td>
+            <td class="mono">1 (14.3%)</td>
+        </tr>
+<tr>
+            <td class="mono">36 m</td>
+            <td class="mono">6</td>
+            <td class="mono fail">-1.0 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">2.7 dB</td>
+            <td class="mono">0 (0.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">38 m</td>
+            <td class="mono">5</td>
+            <td class="mono fail">1.3 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">4.3 dB</td>
+            <td class="mono">1 (20.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">40 m</td>
+            <td class="mono">4</td>
+            <td class="mono fail">0.0 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">2.9 dB</td>
+            <td class="mono">0 (0.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">42 m</td>
+            <td class="mono">3</td>
+            <td class="mono fail">1.0 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">4.6 dB</td>
+            <td class="mono">0 (0.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">44 m</td>
+            <td class="mono">2</td>
+            <td class="mono fail">3.3 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">-2.9 dB</td>
+            <td class="mono">0 (0.0%)</td>
+        </tr>
+<tr>
+            <td class="mono">46 m</td>
+            <td class="mono">1</td>
+            <td class="mono fail">3.1 dB</td>
+            <td class="mono">0 (0.0%)</td>
+            <td class="mono fail">0.6 dB</td>
+            <td class="mono">0 (0.0%)</td>
+        </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Tab 3: Stability & Reciprocity -->
+          <div class="tab-panel panel-stab">
+            <div class="grid-2">
+              <div class="chart-box" style="margin-top:0;"><svg viewBox="0 0 560 320" class="chart-svg" role="img" aria-label="Shot 106 門檻參數敏感度長條圖">
+<text x="56" y="20" font-size="12" font-weight="700" fill="#15252E">Shot 106 振幅門檻敏感度檢驗（2 / 3 / 5 pt）</text>
+<text x="56" y="34" font-size="9.4" fill="#5A6670">註：南側 2 pt 因誤觸發震前雜訊未列入有效長條</text>
+<rect x="56" y="42" width="484" height="224" fill="#FCFBFA" stroke="#D5CFC3" stroke-width="1"/>
+<line x1="56" y1="266.0" x2="540" y2="266.0" stroke="#E7E3D8"/>
+<text x="49" y="269.5" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">0</text>
+<line x1="56" y1="225.3" x2="540" y2="225.3" stroke="#E7E3D8"/>
+<text x="49" y="228.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">200</text>
+<line x1="56" y1="184.5" x2="540" y2="184.5" stroke="#E7E3D8"/>
+<text x="49" y="188.0" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">400</text>
+<line x1="56" y1="143.8" x2="540" y2="143.8" stroke="#E7E3D8"/>
+<text x="49" y="147.3" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">600</text>
+<line x1="56" y1="103.1" x2="540" y2="103.1" stroke="#E7E3D8"/>
+<text x="49" y="106.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">800</text>
+<line x1="56" y1="62.4" x2="540" y2="62.4" stroke="#E7E3D8"/>
+<text x="49" y="65.9" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">1000</text>
+<text x="15" y="154.0" font-size="10.2" fill="#2B3A42" text-anchor="middle" transform="rotate(-90 15 154.0)">視速度 (m/s)</text>
+<rect x="76.4" y="205.7" width="26" height="60.3" rx="2" fill="#B94A2F" opacity="0.9"/>
+<rect x="106.4" y="87.0" width="26" height="179.0" rx="2" fill="#1D5F8A" opacity="0.9"/>
+<text x="89.4" y="201.7" font-size="8.6" fill="#8C311B" text-anchor="middle" font-family="monospace">296</text>
+<text x="119.4" y="83.0" font-size="8.6" fill="#134261" text-anchor="middle" font-family="monospace">879</text>
+<text x="104.4" y="282" font-size="9.4" fill="#2B3A42" text-anchor="middle">北側 2 pt</text>
+<text x="104.4" y="296" font-size="8.4" fill="#2C6E58" text-anchor="middle" font-family="monospace">h=2.15m</text>
+<rect x="173.2" y="205.7" width="26" height="60.3" rx="2" fill="#B94A2F" opacity="0.9"/>
+<rect x="203.2" y="92.7" width="26" height="173.3" rx="2" fill="#1D5F8A" opacity="0.9"/>
+<text x="186.2" y="201.7" font-size="8.6" fill="#8C311B" text-anchor="middle" font-family="monospace">296</text>
+<text x="216.2" y="88.7" font-size="8.6" fill="#134261" text-anchor="middle" font-family="monospace">851</text>
+<text x="201.2" y="282" font-size="9.4" fill="#2B3A42" text-anchor="middle">北側 3 pt</text>
+<text x="201.2" y="296" font-size="8.4" fill="#2C6E58" text-anchor="middle" font-family="monospace">h=2.13m</text>
+<rect x="270.0" y="206.8" width="26" height="59.2" rx="2" fill="#B94A2F" opacity="0.9"/>
+<rect x="300.0" y="99.8" width="26" height="166.2" rx="2" fill="#1D5F8A" opacity="0.9"/>
+<text x="283.0" y="202.8" font-size="8.6" fill="#8C311B" text-anchor="middle" font-family="monospace">291</text>
+<text x="313.0" y="95.8" font-size="8.6" fill="#134261" text-anchor="middle" font-family="monospace">816</text>
+<text x="298.0" y="282" font-size="9.4" fill="#2B3A42" text-anchor="middle">北側 5 pt</text>
+<text x="298.0" y="296" font-size="8.4" fill="#2C6E58" text-anchor="middle" font-family="monospace">h=2.11m</text>
+<rect x="366.8" y="203.3" width="26" height="62.7" rx="2" fill="#B94A2F" opacity="0.9"/>
+<rect x="396.8" y="107.8" width="26" height="158.2" rx="2" fill="#1D5F8A" opacity="0.9"/>
+<text x="379.8" y="199.3" font-size="8.6" fill="#8C311B" text-anchor="middle" font-family="monospace">308</text>
+<text x="409.8" y="103.8" font-size="8.6" fill="#134261" text-anchor="middle" font-family="monospace">777</text>
+<text x="394.8" y="282" font-size="9.4" fill="#2B3A42" text-anchor="middle">南側 3 pt</text>
+<text x="394.8" y="296" font-size="8.4" fill="#2C6E58" text-anchor="middle" font-family="monospace">h=1.91m</text>
+<rect x="463.6" y="203.3" width="26" height="62.7" rx="2" fill="#B94A2F" opacity="0.9"/>
+<rect x="493.6" y="117.9" width="26" height="148.1" rx="2" fill="#1D5F8A" opacity="0.9"/>
+<text x="476.6" y="199.3" font-size="8.6" fill="#8C311B" text-anchor="middle" font-family="monospace">308</text>
+<text x="506.6" y="113.9" font-size="8.6" fill="#134261" text-anchor="middle" font-family="monospace">727</text>
+<text x="491.6" y="282" font-size="9.4" fill="#2B3A42" text-anchor="middle">南側 5 pt</text>
+<text x="491.6" y="296" font-size="8.4" fill="#2C6E58" text-anchor="middle" font-family="monospace">h=1.83m</text>
+<rect x="330" y="50" width="202" height="36" rx="4" fill="#FFF" fill-opacity="0.92" stroke="#D5CFC3" stroke-width="0.8"/>
+<rect x="338" y="57" width="10" height="8" fill="#B94A2F"/><text x="353" y="64.5" font-size="8.6" fill="#2B3A42">直達波 V₁ (北1.8% / 南0.0%)</text>
+<rect x="338" y="71" width="10" height="8" fill="#1D5F8A"/><text x="353" y="78.5" font-size="8.6" fill="#2B3A42">折射波 V₂ (北7.4% / 南6.6%)</text>
+</svg></div>
+              <div class="chart-box" style="margin-top:0;"><svg viewBox="0 0 560 320" class="chart-svg" role="img" aria-label="正逆測互易性檢驗散佈圖">
+<text x="56" y="20" font-size="12" font-weight="700" fill="#15252E">正逆測互易性檢驗（26 組測點對，有效 22 組中位差 1.38 ms）</text>
+<text x="56" y="34" font-size="9.4" fill="#5A6670">理想狀況下 t(A→B) = t(B→A)；灰帶為 ±2 ms 容許區</text>
+<rect x="56" y="42" width="484" height="232" fill="#FCFBFA" stroke="#D5CFC3" stroke-width="1"/>
+<line x1="56.0" y1="42" x2="56.0" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="274.0" x2="540" y2="274.0" stroke="#E7E3D8"/>
+<text x="56.0" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">0</text>
+<text x="49" y="277.5" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">0</text>
+<line x1="123.2" y1="42" x2="123.2" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="241.8" x2="540" y2="241.8" stroke="#E7E3D8"/>
+<text x="123.2" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">5</text>
+<text x="49" y="245.3" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">5</text>
+<line x1="190.4" y1="42" x2="190.4" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="209.6" x2="540" y2="209.6" stroke="#E7E3D8"/>
+<text x="190.4" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">10</text>
+<text x="49" y="213.1" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">10</text>
+<line x1="257.7" y1="42" x2="257.7" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="177.3" x2="540" y2="177.3" stroke="#E7E3D8"/>
+<text x="257.7" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">15</text>
+<text x="49" y="180.8" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">15</text>
+<line x1="324.9" y1="42" x2="324.9" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="145.1" x2="540" y2="145.1" stroke="#E7E3D8"/>
+<text x="324.9" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">20</text>
+<text x="49" y="148.6" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">20</text>
+<line x1="392.1" y1="42" x2="392.1" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="112.9" x2="540" y2="112.9" stroke="#E7E3D8"/>
+<text x="392.1" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">25</text>
+<text x="49" y="116.4" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">25</text>
+<line x1="459.3" y1="42" x2="459.3" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="80.7" x2="540" y2="80.7" stroke="#E7E3D8"/>
+<text x="459.3" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">30</text>
+<text x="49" y="84.2" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">30</text>
+<line x1="526.6" y1="42" x2="526.6" y2="274" stroke="#E7E3D8"/>
+<line x1="56" y1="48.4" x2="540" y2="48.4" stroke="#E7E3D8"/>
+<text x="526.6" y="289" font-size="9.2" fill="#4A5560" text-anchor="middle" font-family="monospace">35</text>
+<text x="49" y="51.9" font-size="9.2" fill="#4A5560" text-anchor="end" font-family="monospace">35</text>
+<polygon points="56.0,261.1 513.1,42.0 540.0,42.0 540.0,54.9 82.9,274.0 56.0,274.0" fill="#15252E" fill-opacity="0.08"/>
+<line x1="56.0" y1="274.0" x2="540.0" y2="42.0" stroke="#15252E" stroke-width="1.3" stroke-dasharray="5 3"/>
+<circle cx="331.6" cy="259.5" r="4.5" fill="none" stroke="#2C6E58" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+<text x="337.6" y="262.5" font-size="7.5" fill="#777">0 ↔ 4 m</text>
+<circle cx="419.0" cy="108.1" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="415.6" cy="137.1" r="4.3" fill="#B94A2F" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="166.9" cy="178.9" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="217.3" cy="219.2" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="462.7" cy="72.6" r="4.3" fill="#B94A2F" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="183.7" cy="193.4" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="425.7" cy="91.9" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="203.9" cy="77.4" r="4.5" fill="none" stroke="#B94A2F" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+<text x="209.9" y="80.4" font-size="7.5" fill="#777">8 ↔ 20 m</text>
+<circle cx="207.2" cy="153.2" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="415.6" cy="98.4" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="459.3" cy="180.6" r="4.5" fill="none" stroke="#B94A2F" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+<text x="465.3" y="183.6" font-size="7.5" fill="#777">12 ↔ 24 m</text>
+<circle cx="250.9" cy="158.0" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="264.4" cy="111.3" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="422.4" cy="103.2" r="4.3" fill="#B94A2F" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="298.0" cy="172.5" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="382.0" cy="117.7" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="160.2" cy="93.6" r="4.5" fill="none" stroke="#B94A2F" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+<text x="166.2" y="96.6" font-size="7.5" fill="#777">20 ↔ 32 m</text>
+<circle cx="308.1" cy="151.6" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="388.8" cy="108.1" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="180.4" cy="204.7" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="314.8" cy="191.8" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="180.4" cy="224.1" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="150.1" cy="228.9" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="247.6" cy="178.9" r="4.3" fill="#1D5F8A" stroke="#FFF" stroke-width="0.9"/>
+<circle cx="217.3" cy="201.5" r="4.3" fill="#2C6E58" stroke="#FFF" stroke-width="0.9"/>
+<text x="298.0" y="310" font-size="10.2" fill="#2B3A42" text-anchor="middle">正向走時 t(北→南) (ms)</text>
+<text x="15" y="158.0" font-size="10.2" fill="#2B3A42" text-anchor="middle" transform="rotate(-90 15 158.0)">反向走時 t(南→北) (ms)</text>
+<rect x="66" y="52" width="142" height="58" rx="4" fill="#FFF" fill-opacity="0.93" stroke="#D5CFC3" stroke-width="0.8"/>
+<circle cx="78" cy="65" r="3.8" fill="#2C6E58"/><text x="88" y="68.5" font-size="8.6" fill="#2B3A42">4 m 間距</text>
+<circle cx="78" cy="80" r="3.8" fill="#1D5F8A"/><text x="88" y="83.5" font-size="8.6" fill="#2B3A42">8 m 間距</text>
+<circle cx="78" cy="95" r="3.8" fill="#B94A2F"/><text x="88" y="98.5" font-size="8.6" fill="#2B3A42">12 m 間距</text>
+<text x="141" y="106" font-size="7.6" fill="#666">虛線圈=疑早觸發</text>
+</svg></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-box">
+                <div class="stat-num moss">1.8% / 0.0%</div>
+                <div class="stat-desc">Shot 106 V₁ 變動率（北 2–5 pt / 南 3–5 pt）</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num ocean">7.4% / 6.6%</div>
+                <div class="stat-desc">Shot 106 V₂ 變動率（北 2–5 pt / 南 3–5 pt）</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num ochre">CV = 56.0%</div>
+                <div class="stat-desc">跨砲次 19 個乾淨測段 V₁（578.1 ± 323.5 m/s）</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num moss">1.38 ms</div>
+                <div class="stat-desc">剔除 4 組異常後 22 組互易測點對時間差中位數</div>
+              </div>
+            </div>
+            <details class="data-details">
+              <summary>展開：Shot 106 門檻參數敏感度完整數據表（2 / 3 / 5 pt）</summary>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>展開方向</th><th>門檻(pt)</th><th>2m</th><th>4m</th><th>6m</th><th>8m</th><th>10m</th><th>12m</th>
+                      <th>V₁ (m/s)</th><th>t₀ (ms)</th><th>V₂ (m/s)</th><th>Tᵢ 修正</th><th>Xᶜ (m)</th><th>h 修正(m)</th><th>狀態</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+            <td>北側(-)</td>
+            <td class="mono">2</td>
+            <td class="mono">10.00</td>
+            <td class="mono">18.00</td>
+            <td class="mono">23.50</td>
+            <td class="mono">27.25</td>
+            <td class="mono">29.00</td>
+            <td class="mono">30.50</td>
+            <td class="mono"><strong>296.3</strong></td>
+            <td class="mono">3.67</td>
+            <td class="mono"><strong>879.1</strong></td>
+            <td class="mono">13.66</td>
+            <td class="mono">6.10</td>
+            <td class="mono">2.15</td>
+            <td><span class="badge badge-ok">正常單調</span></td>
+        </tr>
+<tr>
+            <td>北側(-)</td>
+            <td class="mono">3</td>
+            <td class="mono">10.25</td>
+            <td class="mono">18.25</td>
+            <td class="mono">23.75</td>
+            <td class="mono">27.75</td>
+            <td class="mono">29.50</td>
+            <td class="mono">31.00</td>
+            <td class="mono"><strong>296.3</strong></td>
+            <td class="mono">3.92</td>
+            <td class="mono"><strong>851.1</strong></td>
+            <td class="mono">13.51</td>
+            <td class="mono">6.14</td>
+            <td class="mono">2.13</td>
+            <td><span class="badge badge-ok">正常單調</span></td>
+        </tr>
+<tr>
+            <td>北側(-)</td>
+            <td class="mono">5</td>
+            <td class="mono">10.50</td>
+            <td class="mono">19.00</td>
+            <td class="mono">24.25</td>
+            <td class="mono">28.50</td>
+            <td class="mono">30.50</td>
+            <td class="mono">31.75</td>
+            <td class="mono"><strong>290.9</strong></td>
+            <td class="mono">4.17</td>
+            <td class="mono"><strong>816.3</strong></td>
+            <td class="mono">13.56</td>
+            <td class="mono">6.13</td>
+            <td class="mono">2.11</td>
+            <td><span class="badge badge-ok">正常單調</span></td>
+        </tr>
+<tr>
+            <td>南側(+)</td>
+            <td class="mono">2</td>
+            <td class="mono">8.25</td>
+            <td class="mono">18.00</td>
+            <td class="mono">21.25</td>
+            <td class="mono">24.25</td>
+            <td class="mono">20.00</td>
+            <td class="mono">7.75</td>
+            <td class="mono"><strong>—</strong></td>
+            <td class="mono">—</td>
+            <td class="mono"><strong>—</strong></td>
+            <td class="mono">—</td>
+            <td class="mono">—</td>
+            <td class="mono">—</td>
+            <td><span class="badge badge-warn">受震前雜訊誤觸發</span></td>
+        </tr>
+<tr>
+            <td>南側(+)</td>
+            <td class="mono">3</td>
+            <td class="mono">8.50</td>
+            <td class="mono">18.25</td>
+            <td class="mono">21.50</td>
+            <td class="mono">25.25</td>
+            <td class="mono">28.50</td>
+            <td class="mono">29.00</td>
+            <td class="mono"><strong>307.7</strong></td>
+            <td class="mono">3.08</td>
+            <td class="mono"><strong>776.7</strong></td>
+            <td class="mono">11.39</td>
+            <td class="mono">5.80</td>
+            <td class="mono">1.91</td>
+            <td><span class="badge badge-ok">正常單調</span></td>
+        </tr>
+<tr>
+            <td>南側(+)</td>
+            <td class="mono">5</td>
+            <td class="mono">9.00</td>
+            <td class="mono">18.50</td>
+            <td class="mono">22.00</td>
+            <td class="mono">25.50</td>
+            <td class="mono">29.00</td>
+            <td class="mono">30.00</td>
+            <td class="mono"><strong>307.7</strong></td>
+            <td class="mono">3.50</td>
+            <td class="mono"><strong>727.3</strong></td>
+            <td class="mono">10.75</td>
+            <td class="mono">5.73</td>
+            <td class="mono">1.83</td>
+            <td><span class="badge badge-ok">正常單調</span></td>
+        </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="data-details">
+              <summary>展開：正逆測互易性檢驗完整數據表（26 組測點對）</summary>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>互易測點對</th><th>距離</th><th>中點</th><th>正向走時 (ms)</th><th>反向走時 (ms)</th><th>|Δt|</th><th>平均視速度</th><th>評估註記</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+            <td class="mono">0 ↔ 4 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">2 m</td>
+            <td class="mono">Shot 101：20.50</td>
+            <td class="mono">Shot 102：2.25</td>
+            <td class="mono">18.25 ms</td>
+            <td class="mono">351.6 m/s</td>
+            <td><span class="badge badge-warn">疑雜訊/早觸發</span></td>
+        </tr>
+<tr>
+            <td class="mono">0 ↔ 8 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">Shot 101：27.00</td>
+            <td class="mono">Shot 103：25.75</td>
+            <td class="mono">1.25 ms</td>
+            <td class="mono">303.3 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">0 ↔ 12 m</td>
+            <td class="mono">12 m</td>
+            <td class="mono">6 m</td>
+            <td class="mono">Shot 101：26.75</td>
+            <td class="mono">Shot 104：21.25</td>
+            <td class="mono">5.50 ms</td>
+            <td class="mono">500.0 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">4 ↔ 8 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">6 m</td>
+            <td class="mono">Shot 102：8.25</td>
+            <td class="mono">Shot 103：14.75</td>
+            <td class="mono">6.50 ms</td>
+            <td class="mono">347.8 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">4 ↔ 12 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">Shot 102：12.00</td>
+            <td class="mono">Shot 104：8.50</td>
+            <td class="mono">3.50 ms</td>
+            <td class="mono">780.5 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">4 ↔ 16 m</td>
+            <td class="mono">12 m</td>
+            <td class="mono">10 m</td>
+            <td class="mono">Shot 102：30.25</td>
+            <td class="mono">Shot 105：31.25</td>
+            <td class="mono">1.00 ms</td>
+            <td class="mono">390.2 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">8 ↔ 12 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">10 m</td>
+            <td class="mono">Shot 103：9.50</td>
+            <td class="mono">Shot 104：12.50</td>
+            <td class="mono">3.00 ms</td>
+            <td class="mono">363.6 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">8 ↔ 16 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">12 m</td>
+            <td class="mono">Shot 103：27.50</td>
+            <td class="mono">Shot 105：28.25</td>
+            <td class="mono">0.75 ms</td>
+            <td class="mono">287.0 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">8 ↔ 20 m</td>
+            <td class="mono">12 m</td>
+            <td class="mono">14 m</td>
+            <td class="mono">Shot 103：11.00</td>
+            <td class="mono">Shot 106：30.50</td>
+            <td class="mono">19.50 ms</td>
+            <td class="mono">578.3 m/s</td>
+            <td><span class="badge badge-warn">疑雜訊/早觸發</span></td>
+        </tr>
+<tr>
+            <td class="mono">12 ↔ 16 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">14 m</td>
+            <td class="mono">Shot 104：11.25</td>
+            <td class="mono">Shot 105：18.75</td>
+            <td class="mono">7.50 ms</td>
+            <td class="mono">266.7 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">12 ↔ 20 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">16 m</td>
+            <td class="mono">Shot 104：26.75</td>
+            <td class="mono">Shot 106：27.25</td>
+            <td class="mono">0.50 ms</td>
+            <td class="mono">296.3 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">12 ↔ 24 m</td>
+            <td class="mono">12 m</td>
+            <td class="mono">18 m</td>
+            <td class="mono">Shot 104：30.00</td>
+            <td class="mono">Shot 107：14.50</td>
+            <td class="mono">15.50 ms</td>
+            <td class="mono">539.3 m/s</td>
+            <td><span class="badge badge-warn">疑雜訊/早觸發</span></td>
+        </tr>
+<tr>
+            <td class="mono">16 ↔ 20 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">18 m</td>
+            <td class="mono">Shot 105：14.50</td>
+            <td class="mono">Shot 106：18.00</td>
+            <td class="mono">3.50 ms</td>
+            <td class="mono">246.2 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">16 ↔ 24 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">20 m</td>
+            <td class="mono">Shot 105：15.50</td>
+            <td class="mono">Shot 107：25.25</td>
+            <td class="mono">9.75 ms</td>
+            <td class="mono">392.6 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">16 ↔ 28 m</td>
+            <td class="mono">12 m</td>
+            <td class="mono">22 m</td>
+            <td class="mono">Shot 105：27.25</td>
+            <td class="mono">Shot 108：26.50</td>
+            <td class="mono">0.75 ms</td>
+            <td class="mono">446.5 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">20 ↔ 24 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">22 m</td>
+            <td class="mono">Shot 106：18.00</td>
+            <td class="mono">Shot 107：15.75</td>
+            <td class="mono">2.25 ms</td>
+            <td class="mono">237.0 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">20 ↔ 28 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">24 m</td>
+            <td class="mono">Shot 106：24.25</td>
+            <td class="mono">Shot 108：24.25</td>
+            <td class="mono">0.00 ms</td>
+            <td class="mono">329.9 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">20 ↔ 32 m</td>
+            <td class="mono">12 m</td>
+            <td class="mono">26 m</td>
+            <td class="mono">Shot 106：7.75</td>
+            <td class="mono">Shot 109：28.00</td>
+            <td class="mono">20.25 ms</td>
+            <td class="mono">671.3 m/s</td>
+            <td><span class="badge badge-warn">疑雜訊/早觸發</span></td>
+        </tr>
+<tr>
+            <td class="mono">24 ↔ 28 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">26 m</td>
+            <td class="mono">Shot 107：18.75</td>
+            <td class="mono">Shot 108：19.00</td>
+            <td class="mono">0.25 ms</td>
+            <td class="mono">211.9 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">24 ↔ 32 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">28 m</td>
+            <td class="mono">Shot 107：24.75</td>
+            <td class="mono">Shot 109：25.75</td>
+            <td class="mono">1.00 ms</td>
+            <td class="mono">316.8 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">28 ↔ 32 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">30 m</td>
+            <td class="mono">Shot 108：9.25</td>
+            <td class="mono">Shot 109：10.75</td>
+            <td class="mono">1.50 ms</td>
+            <td class="mono">400.0 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">28 ↔ 36 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">32 m</td>
+            <td class="mono">Shot 108：19.25</td>
+            <td class="mono">Shot 110：12.75</td>
+            <td class="mono">6.50 ms</td>
+            <td class="mono">500.0 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">32 ↔ 36 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">34 m</td>
+            <td class="mono">Shot 109：9.25</td>
+            <td class="mono">Shot 110：7.75</td>
+            <td class="mono">1.50 ms</td>
+            <td class="mono">470.6 m/s</td>
+            <td><span class="badge badge-mid">尚可</span></td>
+        </tr>
+<tr>
+            <td class="mono">36 ↔ 40 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">38 m</td>
+            <td class="mono">Shot 110：7.00</td>
+            <td class="mono">Shot 111：7.00</td>
+            <td class="mono">0.00 ms</td>
+            <td class="mono">571.4 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">36 ↔ 44 m</td>
+            <td class="mono">8 m</td>
+            <td class="mono">40 m</td>
+            <td class="mono">Shot 110：14.25</td>
+            <td class="mono">Shot 112：14.75</td>
+            <td class="mono">0.50 ms</td>
+            <td class="mono">551.7 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+<tr>
+            <td class="mono">40 ↔ 44 m</td>
+            <td class="mono">4 m</td>
+            <td class="mono">42 m</td>
+            <td class="mono">Shot 111：12.00</td>
+            <td class="mono">Shot 112：11.25</td>
+            <td class="mono">0.75 ms</td>
+            <td class="mono">344.1 m/s</td>
+            <td><span class="badge badge-ok">極佳(&lt;1ms)</span></td>
+        </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          <!-- Tab 4: Lateral velocity -->
+          <div class="tab-panel panel-lat">
+            <div class="card">
+              <div class="chart-box" style="margin-top:0;"><svg viewBox="0 0 720 320" class="chart-svg" role="img" aria-label="沿測線橫向平均視速度變化圖">
+<text x="60" y="20" font-size="12.5" font-weight="700" fill="#15252E">沿測線橫向平均視速度變化（北 → 南，揭露 x ≈ 28 m 南段加速現象）</text>
+<rect x="60" y="40" width="634" height="232" fill="#FCFBFA" stroke="#D5CFC3" stroke-width="1"/>
+<rect x="225.4" y="40" width="220.5" height="232" fill="#B94A2F" fill-opacity="0.08"/>
+<rect x="445.9" y="40" width="193.0" height="232" fill="#1D5F8A" fill-opacity="0.09"/>
+<line x1="445.9" y1="40" x2="445.9" y2="272" stroke="#1D5F8A" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="60.0" y1="40" x2="60.0" y2="272" stroke="#E7E3D8"/>
+<text x="60.0" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">0</text>
+<line x1="115.1" y1="40" x2="115.1" y2="272" stroke="#E7E3D8"/>
+<text x="115.1" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">4</text>
+<line x1="170.3" y1="40" x2="170.3" y2="272" stroke="#E7E3D8"/>
+<text x="170.3" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">8</text>
+<line x1="225.4" y1="40" x2="225.4" y2="272" stroke="#E7E3D8"/>
+<text x="225.4" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">12</text>
+<line x1="280.5" y1="40" x2="280.5" y2="272" stroke="#E7E3D8"/>
+<text x="280.5" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">16</text>
+<line x1="335.7" y1="40" x2="335.7" y2="272" stroke="#E7E3D8"/>
+<text x="335.7" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">20</text>
+<line x1="390.8" y1="40" x2="390.8" y2="272" stroke="#E7E3D8"/>
+<text x="390.8" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">24</text>
+<line x1="445.9" y1="40" x2="445.9" y2="272" stroke="#E7E3D8"/>
+<text x="445.9" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">28</text>
+<line x1="501.0" y1="40" x2="501.0" y2="272" stroke="#E7E3D8"/>
+<text x="501.0" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">32</text>
+<line x1="556.2" y1="40" x2="556.2" y2="272" stroke="#E7E3D8"/>
+<text x="556.2" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">36</text>
+<line x1="611.3" y1="40" x2="611.3" y2="272" stroke="#E7E3D8"/>
+<text x="611.3" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">40</text>
+<line x1="666.4" y1="40" x2="666.4" y2="272" stroke="#E7E3D8"/>
+<text x="666.4" y="288" font-size="9.6" fill="#4A5560" text-anchor="middle" font-family="monospace">44</text>
+<line x1="60" y1="248.8" x2="694" y2="248.8" stroke="#E7E3D8"/>
+<text x="52" y="252.3" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">200</text>
+<line x1="60" y1="202.4" x2="694" y2="202.4" stroke="#E7E3D8"/>
+<text x="52" y="205.9" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">300</text>
+<line x1="60" y1="156.0" x2="694" y2="156.0" stroke="#E7E3D8"/>
+<text x="52" y="159.5" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">400</text>
+<line x1="60" y1="109.6" x2="694" y2="109.6" stroke="#E7E3D8"/>
+<text x="52" y="113.1" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">500</text>
+<line x1="60" y1="63.2" x2="694" y2="63.2" stroke="#E7E3D8"/>
+<text x="52" y="66.7" font-size="9.6" fill="#4A5560" text-anchor="end" font-family="monospace">600</text>
+<text x="377.0" y="309" font-size="11" fill="#2B3A42" text-anchor="middle">互易測點對中點位置 Midpoint x (m)（北端 0 m → 南端 46 m）</text>
+<text x="16" y="156.0" font-size="11" fill="#2B3A42" text-anchor="middle" transform="rotate(-90 16 156.0)">平均視速度 Vapp (m/s)</text>
+<polyline points="142.7,180.2 197.8,172.9 253.0,217.9 308.1,227.4 363.2,231.6 418.3,243.3 473.5,156.0 528.6,123.2 583.7,76.5 638.9,181.9" fill="none" stroke="#B94A2F" stroke-width="2.2"/>
+<circle cx="142.7" cy="180.2" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="197.8" cy="172.9" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="253.0" cy="217.9" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="308.1" cy="227.4" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="363.2" cy="231.6" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="418.3" cy="243.3" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="473.5" cy="156.0" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="528.6" cy="123.2" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="583.7" cy="76.5" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<circle cx="638.9" cy="181.9" r="4.2" fill="#B94A2F" stroke="#FFF" stroke-width="1"/>
+<polyline points="115.1,200.9 225.4,208.4 280.5,204.1 335.7,159.4 390.8,188.5 445.9,194.6 501.0,109.6 611.3,85.6" fill="none" stroke="#1D5F8A" stroke-width="2.2"/>
+<rect x="111.3" y="197.1" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="221.6" y="204.6" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="276.7" y="200.3" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="331.9" y="155.6" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="387.0" y="184.7" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="442.1" y="190.8" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="497.2" y="105.8" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<rect x="607.5" y="81.8" width="7.6" height="7.6" fill="#1D5F8A" stroke="#FFF" stroke-width="1"/>
+<text x="335.7" y="58" font-size="9.2" font-weight="700" fill="#8C311B" text-anchor="middle">北中段偏慢帶 (~212–330 m/s)</text>
+<text x="542.4" y="58" font-size="9.2" font-weight="700" fill="#134261" text-anchor="middle">南段明顯加速 (~344–571 m/s)</text>
+<text x="451.4" y="74" font-size="8.6" fill="#134261">x ≈ 28 m 躍升（疑近南側建物基礎／鋪面）</text>
+<rect x="72" y="222" width="180" height="40" rx="4" fill="#FFF" fill-opacity="0.93" stroke="#D5CFC3" stroke-width="0.8"/>
+<circle cx="84" cy="235" r="3.8" fill="#B94A2F"/><line x1="78" y1="235" x2="90" y2="235" stroke="#B94A2F" stroke-width="1.8"/><text x="96" y="238.5" font-size="8.8" fill="#2B3A42">4 m 間距（互易平均）</text>
+<rect x="80.5" y="246" width="7" height="7" fill="#1D5F8A"/><line x1="78" y1="249.5" x2="90" y2="249.5" stroke="#1D5F8A" stroke-width="1.8"/><text x="96" y="253" font-size="8.8" fill="#2B3A42">8 m 間距（互易平均）</text>
+</svg></div>
+              <p class="chart-caption">
+                圖 5：利用間距 4 m 與 8 m 的乾淨互易測點對繪製平均視速度沿測線變化。北中段（x = 12–28 m）速度普遍落在約 212–330 m/s（8 m 間距 20 m 處略高至 392.6 m/s）；越過 x ≈ 28 m 往南後，視速度躍升至 344–571 m/s，顯示測區可能存在明顯的橫向速度不均（例如南側鄰近建物基礎、鋪面材質轉換或局部含水／壓實差異）。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured 3-part Analysis Summary matching user's preferred format -->
+      <div class="analysis-notes">
+        <div class="analysis-item ochre">
+          <h3>1. 震測圖判讀（初達波與臨界折射空窗區）</h3>
+          <p>本次觀察北端 <strong>Shot 101（0 m）</strong>的單向正測，並以震前基線最乾淨的中段 <strong>Shot 106（20 m）</strong>對照確認：Shot 101 在 2、4、6 m 由直達波（紅線，門檻 2 pt 下約 12.25、20.50、25.50 ms，V₁ ≈ 302 m/s）率先抵達，8、10 m（27.75、28.75 ms）斜率變緩轉為高速折射波主導；Shot 106 北側在 2–6 m 為直達波（296.3 m/s），6–12 m 轉為折射波（879.1 m/s，扣除靜態延遲 t₀ = 3.67 ms 後 h ≈ 2.15 m）。近站未見折射波先行，是因為震波須以<strong>臨界角入射地層界面並沿界面高速滑行後折回地表</strong>（非反射），在臨界距離（~1.54–1.65 m）內無折射波產生，至交錯距離（~5.80–6.10 m）前則晚於直達波抵達。</p>
+        </div>
+        <div class="analysis-item ocean">
+          <h3>2. 訊號初步整理（12 dB SNR 篩選與低頻微動濾除）</h3>
+          <p>因現場濾波器皆設為 NO，頻譜能量集中在 <strong>10–40 Hz</strong> 都市背景微動（主峰 39.9、29.9、20.0、10.0 Hz）。以 <strong>12 dB</strong> 作為有效人工震波與雜訊分界（針對偏移距 ≥ 4 m 之 253 道紀錄）：未濾波波形於 <strong>14–16 m</strong> 即跌至門檻邊緣（整體達標率 <strong>44.7%</strong>），經 <strong>40–250 Hz 帶通濾波</strong>後有效距離可延伸至 <strong>20–22 m</strong>（達標率提升至 <strong>68.8%</strong>）；若納入 2 m 近站（共 276 道）則分別為 48.9% 與 70.7%。</p>
+        </div>
+        <div class="analysis-item moss">
+          <h3>3. 穩定度檢驗（參數敏感度、跨砲次差異與互易性）</h3>
+          <ul>
+            <li><strong>單砲參數敏感度（Shot 106）</strong>：於門檻 2、3、5 pt 間微調，北側 V₁ 變動率僅 1.8%、V₂ 為 7.4%、層厚 h 為 1.9%；南側在 3 與 5 pt 間 V₁ 變動率 0.0%、V₂ 為 6.6%、h 為 4.3%，但一降至 2 pt 即誤觸發震前雜訊，顯示參數過鬆會直接污染斜率。</li>
+            <li><strong>跨砲次與橫向不均</strong>：相同 2 pt 門檻下，全線 19 個乾淨單向測段（2–6 m）的 V₁ 跨越 <strong>254.0–1,333.3 m/s</strong>（平均 578.1 ± 323.5 m/s，變異係數 <strong>CV = 56.0%</strong>），遠高於單砲參數波動，搭配 22 組有效互易測點對（中位差 1.38 ms），證實測線在 <strong>x ≈ 28 m 以南存在顯著加速</strong>，可能與建物基礎、樹根分布或硬鋪面差異有關。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Reflection -->
+  <section id="reflection">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">05 / Field Reflection</span>
+        <h2>實驗心得</h2>
+        <p>記錄從野外施作控管到室內定量分析的關鍵體悟。</p>
+      </div>
+      <div class="reflection-card">
+        <p>這次在北市大圖書館後方的折射震測實習，讓我體會到野外細節會直接影響資料品質。受波器必須垂直插緊，加上現場有樹根、硬鋪面與水溝蓋，旁邊只要有人走動，波形就會受到干擾。</p>
+        <p>分析資料時也發現，真實波形不像課本那麼乾淨：由於現場未開濾波，加上低頻雜訊與截波影響，遠距離訊號很難直接判讀，必須透過濾波與正逆測交叉比對，才能看出約 28 m 以南速度明顯變快的趨勢。這次學到不能直接盲信自動計算的結果；之後若有機會重做，會把紀錄表細節填寫完整，並改用未截波的原始檔重新拾取初達波。</p>
+      </div>
+      <details class="data-details">
+        <summary>展開：完整版實驗心得與改進建議</summary>
+        <div class="details-prose">
+          <p>實際與 20 位同學分工操作多道震測系統後，深刻感受到「好的資料品質是從野外耦合與現場控管開始的」。光是維持 24 顆受波器垂直插緊土壤、沿 2 m 間距鋪設主電纜就必須反覆確認；鐵鎚敲擊用的墊板緊鄰水溝蓋與大樹，任何周遭走動與微動都會即時反映在筆電波形上。</p>
+          <p>進入室內資料分析後，透過 12 dB SNR 門檻、40–250 Hz 帶通濾波、不同振幅門檻敏感度測試與正逆測互易檢驗（22 組有效測點對中位差 1.38 ms），驗證了不能盲目套用自動拾取結果。若未來重測或深入分析，除了修正紀錄表抬頭並補齊近站支距、疊加次數與地表設施註記外，也將直接讀取未截波原始 SEG-2 檔案逐道人工拾取，使反演出的地下速度剖面更貼近真實地層。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. Broader Earth Science Research -->
+  <section id="research">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">06 / Research Themes</span>
+        <h2>地球科學研究脈絡</h2>
+        <p>結合課堂實習與專題探索，持續以量化資料與視覺化方式理解地球系統運作。</p>
+      </div>
+      <div class="grid-3">
+        <article class="research-card">
+          <span class="inst-badge ocean">地球物理</span>
+          <h3>淺層震測與波場分析</h3>
+          <p>聚焦淺層折射震測（P 波走時曲線、截距時間法與交錯距離法）、訊噪比濾波診斷與正逆測互易性品質控管。</p>
+          <div class="tag-row">
+            <span class="chip">Geode NZ 24</span>
+            <span class="chip">SEG-2</span>
+            <span class="chip">SNR ≥ 12 dB</span>
+          </div>
+        </article>
+        <article class="research-card">
+          <span class="inst-badge ochre">地質與構造</span>
+          <h3>板塊構造與地球歷史</h3>
+          <p>探索臺灣造山帶（歐亞板塊與菲律賓海板塊斜向弧陸碰撞，聚合速率約 8.2 cm/yr）構造分區證據，並涵蓋地質年代定年與古生物生態研究專題。</p>
+          <div class="tag-row">
+            <span class="chip">Plate Tectonics</span>
+            <span class="chip">Stratigraphy</span>
+            <span class="chip">Paleontology</span>
+          </div>
+        </article>
+        <article class="research-card">
+          <span class="inst-badge moss">資料科學</span>
+          <h3>Python 量化與科學視覺化</h3>
+          <p>運用 Python 處理時間序列、快速傅立葉頻譜（FFT）與統計模型，將野外與實驗室原始數據轉化為可檢驗的圖表與網頁報告。</p>
+          <div class="tag-row">
+            <span class="chip">NumPy</span>
+            <span class="chip">Pandas</span>
+            <span class="chip">Matplotlib</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <p><strong>岳｜地球科學研究個人網站</strong></p>
+      <p>臺北市立大學 地球環境暨生物資源學系 · 202610_UTELS 折射震測實習紀錄</p>
+    </div>
+    <div style="text-align:left;">
+      <p>單檔靜態網頁（純 HTML + CSS + 內嵌 SVG，適用於 GitHub Pages 直接上傳部署）</p>
+      <p style="font-size:0.8rem; color:#9AB0BA;">數據來源：202610_UTELS 實習紀錄表與波形 PDF 向量抽取初估，正式報告建議以原始 SEG-2 檔案複核。</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
